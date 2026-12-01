@@ -34,6 +34,8 @@ merged from here on: a short entry for each one, and a row in the
 | ASoC: SOF: control: reject out-of-range enum values | sound (broonie `for-7.4`) | [v1](https://lore.kernel.org/all/20261117105953.188645-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261118103129.113970-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git/commit/?h=for-7.4&id=3092b9e481fedc413bf7acda9edc04b0bd8cb28a) |
 | ALSA: hda: reject invalid values in the IEC958 switch put callbacks | sound (`for-next`) | [v1](https://lore.kernel.org/all/20261123170203.243633-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound.git/commit/?h=for-next&id=c871dbdeacfbb8a48d90406b8a96f3c41c3924b5) |
 | iio: imu: inv_mpu6050: use named initializers for temp in hw_info[] | iio (`testing`) | [v1](https://lore.kernel.org/all/20261018000924.758186-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=39508411b82d4dc29dd245bb471ec9ecc1111c9d) |
+| iio: light: bh1745: fix 16-bit register accesses | iio (`fixes-togreg`) | [v1](https://lore.kernel.org/all/20261116194214.45174-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261117110327.198084-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261118104534.159876-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261122032415.20042-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=fixes-togreg&id=4b80aeae372fc85e908cf3a823e06b145f419fb7) |
+| iio: proximity: sx9360: use an int array for the sampling frequency range | iio (`testing`) | [v1](https://lore.kernel.org/all/20261104175608.205872-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=ca86ac56df731396d65c0591d567c1e0a414fb2d) |
 
 : Patches applied since the mentorship. {#tbl-results}
 
@@ -393,5 +395,63 @@ and applied it a month later, once he had merged 7.4-rc4 and the fix into his tr
 **Lesson.** When a patch depends on a fix that isn't in the target branch yet, say so
 below the `---` and record the base commit, so reviewers don't have to guess why it
 doesn't apply.
+
+## bh1745: 16-bit registers read into an int
+
+*iio `fixes-togreg`, applied by Jonathan Cameron on 28 November 2026. Reviewed by Andy
+Shevchenko and Matti Vaittinen.*
+
+**Bug.** The colour data and threshold registers of the ROHM BH1745 are 16-bit
+little-endian LSB/MSB pairs, but the driver moved them with `regmap_bulk_read()` and
+`regmap_bulk_write()` into plain `int` or `u16` buffers. Reading 2 bytes into an
+uninitialised `int` left the upper 16 bits of every raw value and threshold as stack
+contents, the threshold write sent the wrong two bytes on big-endian, and buffered
+samples reached user space byte-swapped on big-endian.
+
+**Fix.** The sysfs paths now go through an `__le16` and `le16_to_cpu()` /
+`cpu_to_le16()`:
+
+```c
+	__le16 value;
+	...
+		ret = regmap_bulk_read(data->regmap, chan->address, &value,
+				       sizeof(value));
+		...
+		*val = le16_to_cpu(value);
+```
+
+For the buffer, the channels are now marked `IIO_LE` and the samples are read straight
+into the scan.
+
+**Review.** In v3 I still converted each sample in the trigger handler. Jonathan asked
+for the usual IIO approach instead: "doing as little as possible in the buffered path
+and leaving it to userspace." Andy also brought in Matti Vaittinen from ROHM for a
+second pair of eyes; Matti added his Reviewed-by, and v4 was applied with both tags.
+
+**Lesson.** In a buffered path, describe the data as it really is (`IIO_LE`) rather than
+converting it in the kernel; user space already handles the endianness.
+
+## sx9360: an int array for the sampling frequency range
+
+*iio `testing`, applied by Jonathan Cameron on 29 November 2026. Suggested and reviewed
+by Andy Shevchenko.*
+
+**Change.** `sx9360_samp_freq_interval[]` was an array of `struct { int val; int val2; }`
+that `read_avail()` cast to `int *`, which relies on the struct having no padding and
+dropped `const`. It is now a plain `int[][2]`, as other IIO drivers declare their
+available ranges:
+
+```c
+static const int sx9360_samp_freq_interval[][2] = {
+```
+
+No functional change.
+
+**Review.** Andy gave a Reviewed-by the same evening. Jonathan noted that it "will have
+to wait for the fix that touched this code to make it to upstream", since my earlier
+sampling-frequency fix had gone through `fixes-togreg`, and applied it three weeks later.
+
+**Lesson.** A clean-up that touches lines a pending fix changes has to wait for that fix
+to reach the maintainer's development branch, so expect it to sit for a while.
 
 *Cover: Tux, by Larry Ewing, created with The GIMP.*

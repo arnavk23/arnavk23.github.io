@@ -370,6 +370,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#sof-enum-items-past-the-end-of-the-list" id="toc-sof-enum-items-past-the-end-of-the-list" class="nav-link" data-scroll-target="#sof-enum-items-past-the-end-of-the-list">SOF: enum items past the end of the list</a></li>
   <li><a href="#hda-iec958-switches-that-took-any-value" id="toc-hda-iec958-switches-that-took-any-value" class="nav-link" data-scroll-target="#hda-iec958-switches-that-took-any-value">HDA: IEC958 switches that took any value</a></li>
   <li><a href="#inv_mpu6050-naming-the-temperature-fields" id="toc-inv_mpu6050-naming-the-temperature-fields" class="nav-link" data-scroll-target="#inv_mpu6050-naming-the-temperature-fields">inv_mpu6050: naming the temperature fields</a></li>
+  <li><a href="#bh1745-16-bit-registers-read-into-an-int" id="toc-bh1745-16-bit-registers-read-into-an-int" class="nav-link" data-scroll-target="#bh1745-16-bit-registers-read-into-an-int">bh1745: 16-bit registers read into an int</a></li>
+  <li><a href="#sx9360-an-int-array-for-the-sampling-frequency-range" id="toc-sx9360-an-int-array-for-the-sampling-frequency-range" class="nav-link" data-scroll-target="#sx9360-an-int-array-for-the-sampling-frequency-range">sx9360: an int array for the sampling frequency range</a></li>
   </ul>
 </nav>
     </div>
@@ -512,6 +514,16 @@ Table&nbsp;1: Patches applied since the mentorship.
 <td>iio: imu: inv_mpu6050: use named initializers for temp in hw_info[]</td>
 <td>iio (<code>testing</code>)</td>
 <td><a href="https://lore.kernel.org/all/20261018000924.758186-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&amp;id=39508411b82d4dc29dd245bb471ec9ecc1111c9d">commit</a></td>
+</tr>
+<tr class="even">
+<td>iio: light: bh1745: fix 16-bit register accesses</td>
+<td>iio (<code>fixes-togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261116194214.45174-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261117110327.198084-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261118104534.159876-1-kapoorarnav43@gmail.com/">v3</a> · <a href="https://lore.kernel.org/all/20261122032415.20042-1-kapoorarnav43@gmail.com/">v4</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=fixes-togreg&amp;id=4b80aeae372fc85e908cf3a823e06b145f419fb7">commit</a></td>
+</tr>
+<tr class="odd">
+<td>iio: proximity: sx9360: use an int array for the sampling frequency range</td>
+<td>iio (<code>testing</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261104175608.205872-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&amp;id=ca86ac56df731396d65c0591d567c1e0a414fb2d">commit</a></td>
 </tr>
 </tbody>
 </table>
@@ -675,6 +687,30 @@ Table&nbsp;1: Patches applied since the mentorship.
 <p>No functional change.</p>
 <p><strong>Review.</strong> Joshua Crofts reported that the patch didn’t apply. It was based on <code>fixes-togreg</code>, on top of the startup-time fix, which <code>togreg</code> and <code>testing</code> didn’t have yet, and I hadn’t said so. Andy Shevchenko’s advice was to use <code>--base</code> with <code>git format-patch</code>. Jonathan held the patch in patchwork instead of asking for a resend, and applied it a month later, once he had merged 7.4-rc4 and the fix into his tree.</p>
 <p><strong>Lesson.</strong> When a patch depends on a fix that isn’t in the target branch yet, say so below the <code>---</code> and record the base commit, so reviewers don’t have to guess why it doesn’t apply.</p>
+</section>
+<section id="bh1745-16-bit-registers-read-into-an-int" class="level2">
+<h2 class="anchored" data-anchor-id="bh1745-16-bit-registers-read-into-an-int">bh1745: 16-bit registers read into an int</h2>
+<p><em>iio <code>fixes-togreg</code>, applied by Jonathan Cameron on 28 November 2026. Reviewed by Andy Shevchenko and Matti Vaittinen.</em></p>
+<p><strong>Bug.</strong> The colour data and threshold registers of the ROHM BH1745 are 16-bit little-endian LSB/MSB pairs, but the driver moved them with <code>regmap_bulk_read()</code> and <code>regmap_bulk_write()</code> into plain <code>int</code> or <code>u16</code> buffers. Reading 2 bytes into an uninitialised <code>int</code> left the upper 16 bits of every raw value and threshold as stack contents, the threshold write sent the wrong two bytes on big-endian, and buffered samples reached user space byte-swapped on big-endian.</p>
+<p><strong>Fix.</strong> The sysfs paths now go through an <code>__le16</code> and <code>le16_to_cpu()</code> / <code>cpu_to_le16()</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>    __le16 value<span class="op">;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">...</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>        ret <span class="op">=</span> regmap_bulk_read<span class="op">(</span>data<span class="op">-&gt;</span>regmap<span class="op">,</span> chan<span class="op">-&gt;</span>address<span class="op">,</span> <span class="op">&amp;</span>value<span class="op">,</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>                       <span class="kw">sizeof</span><span class="op">(</span>value<span class="op">));</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>        <span class="op">...</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>        <span class="op">*</span>val <span class="op">=</span> le16_to_cpu<span class="op">(</span>value<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For the buffer, the channels are now marked <code>IIO_LE</code> and the samples are read straight into the scan.</p>
+<p><strong>Review.</strong> In v3 I still converted each sample in the trigger handler. Jonathan asked for the usual IIO approach instead: “doing as little as possible in the buffered path and leaving it to userspace.” Andy also brought in Matti Vaittinen from ROHM for a second pair of eyes; Matti added his Reviewed-by, and v4 was applied with both tags.</p>
+<p><strong>Lesson.</strong> In a buffered path, describe the data as it really is (<code>IIO_LE</code>) rather than converting it in the kernel; user space already handles the endianness.</p>
+</section>
+<section id="sx9360-an-int-array-for-the-sampling-frequency-range" class="level2">
+<h2 class="anchored" data-anchor-id="sx9360-an-int-array-for-the-sampling-frequency-range">sx9360: an int array for the sampling frequency range</h2>
+<p><em>iio <code>testing</code>, applied by Jonathan Cameron on 29 November 2026. Suggested and reviewed by Andy Shevchenko.</em></p>
+<p><strong>Change.</strong> <code>sx9360_samp_freq_interval[]</code> was an array of <code>struct { int val; int val2; }</code> that <code>read_avail()</code> cast to <code>int *</code>, which relies on the struct having no padding and dropped <code>const</code>. It is now a plain <code>int[][2]</code>, as other IIO drivers declare their available ranges:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">const</span> <span class="dt">int</span> sx9360_samp_freq_interval<span class="op">[][</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>No functional change.</p>
+<p><strong>Review.</strong> Andy gave a Reviewed-by the same evening. Jonathan noted that it “will have to wait for the fix that touched this code to make it to upstream”, since my earlier sampling-frequency fix had gone through <code>fixes-togreg</code>, and applied it three weeks later.</p>
+<p><strong>Lesson.</strong> A clean-up that touches lines a pending fix changes has to wait for that fix to reach the maintainer’s development branch, so expect it to sit for a while.</p>
 <p><em>Cover: Tux, by Larry Ewing, created with The GIMP.</em></p>
 
 
