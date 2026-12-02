@@ -8,14 +8,12 @@ None yet.
 
 ## Accepted
 
-None yet.
-
-## Submitted
-
 **Does a Learned Task-Conditioned Initializer Beat Simple Parameter Transfer?**<br>
 Arnav Kapoor and Junyong Lee.<br>
-Submitted to the QC+AI 2027 workshop (Quantum Computing and Artificial Intelligence),
-November 2026. Code: [qmaml-hep](https://github.com/arnavk23/qmaml-hep).
+Accepted at the QC+AI Workshop (Quantum Computing and Artificial Intelligence) at AAAI 2027,
+Montréal, December 2026. Code: [qmaml-hep](https://github.com/arnavk23/qmaml-hep).
+
+## Submitted
 
 **When is local circuit rewriting optimal? Proven optima from all 92,897,280 three-qubit Cliffords**<br>
 Arnav Kapoor.<br>
