@@ -372,6 +372,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#inv_mpu6050-naming-the-temperature-fields" id="toc-inv_mpu6050-naming-the-temperature-fields" class="nav-link" data-scroll-target="#inv_mpu6050-naming-the-temperature-fields">inv_mpu6050: naming the temperature fields</a></li>
   <li><a href="#bh1745-16-bit-registers-read-into-an-int" id="toc-bh1745-16-bit-registers-read-into-an-int" class="nav-link" data-scroll-target="#bh1745-16-bit-registers-read-into-an-int">bh1745: 16-bit registers read into an int</a></li>
   <li><a href="#sx9360-an-int-array-for-the-sampling-frequency-range" id="toc-sx9360-an-int-array-for-the-sampling-frequency-range" class="nav-link" data-scroll-target="#sx9360-an-int-array-for-the-sampling-frequency-range">sx9360: an int array for the sampling frequency range</a></li>
+  <li><a href="#aw96103-four-fixes-for-a-proximity-sensor" id="toc-aw96103-four-fixes-for-a-proximity-sensor" class="nav-link" data-scroll-target="#aw96103-four-fixes-for-a-proximity-sensor">aw96103: four fixes for a proximity sensor</a></li>
+  <li><a href="#bitfield-field_fit-let-values-that-are-too-big-pass" id="toc-bitfield-field_fit-let-values-that-are-too-big-pass" class="nav-link" data-scroll-target="#bitfield-field_fit-let-values-that-are-too-big-pass">bitfield: FIELD_FIT() let values that are too big pass</a></li>
   </ul>
 </nav>
     </div>
@@ -524,6 +526,36 @@ Table&nbsp;1: Patches applied since the mentorship.
 <td>iio: proximity: sx9360: use an int array for the sampling frequency range</td>
 <td>iio (<code>testing</code>)</td>
 <td><a href="https://lore.kernel.org/all/20261104175608.205872-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&amp;id=ca86ac56df731396d65c0591d567c1e0a414fb2d">commit</a></td>
+</tr>
+<tr class="even">
+<td>iio: proximity: aw96103: report negative proximity diff values</td>
+<td>iio (<code>testing</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&amp;id=937434157f03c17dbb91a71d1f5563f2b52fc2e1">commit</a></td>
+</tr>
+<tr class="odd">
+<td>iio: proximity: aw96103: use the default configuration without firmware</td>
+<td>iio (<code>testing</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&amp;id=f7f081b41b4be71ae61d1af0fcb4b714b881d8a7">commit</a></td>
+</tr>
+<tr class="even">
+<td>iio: proximity: aw96103: wait for the configuration load before freeing</td>
+<td>iio (<code>testing</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&amp;id=4632bc3426a0abc72775f53c526eaa1de4178328">commit</a></td>
+</tr>
+<tr class="odd">
+<td>iio: proximity: aw96103: reject out-of-range debounce and hysteresis values</td>
+<td>iio (<code>testing</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&amp;id=a34e2b96bfbbcf74e0b03ac7e3fbd2099cf13e48">commit</a></td>
+</tr>
+<tr class="even">
+<td>bitfield: make FIELD_FIT() check the value, not the shifted value</td>
+<td>bitmap (<code>bitmap-for-next</code>)</td>
+<td><a href="https://lore.kernel.org/all/?q=s%3A%22FIELD_FIT%28%29+for+values+that+overflow+the+shift%22">v1</a> · <a href="https://github.com/norov/linux/commit/8dc73bdb517487b97d4bff911dbfcca0ffa1701d">commit</a></td>
+</tr>
+<tr class="odd">
+<td>bitfield: kunit: test FIELD_FIT() with values that overflow the shift</td>
+<td>bitmap (<code>bitmap-for-next</code>)</td>
+<td><a href="https://lore.kernel.org/all/?q=s%3A%22FIELD_FIT%28%29+for+values+that+overflow+the+shift%22">v1</a> · <a href="https://github.com/norov/linux/commit/6de46ada1e657ef47098933a6a2c73dd6a9abcb3">commit</a></td>
 </tr>
 </tbody>
 </table>
@@ -711,6 +743,32 @@ Table&nbsp;1: Patches applied since the mentorship.
 <p>No functional change.</p>
 <p><strong>Review.</strong> Andy gave a Reviewed-by the same evening. Jonathan noted that it “will have to wait for the fix that touched this code to make it to upstream”, since my earlier sampling-frequency fix had gone through <code>fixes-togreg</code>, and applied it three weeks later.</p>
 <p><strong>Lesson.</strong> A clean-up that touches lines a pending fix changes has to wait for that fix to reach the maintainer’s development branch, so expect it to sit for a while.</p>
+</section>
+<section id="aw96103-four-fixes-for-a-proximity-sensor" class="level2">
+<h2 class="anchored" data-anchor-id="aw96103-four-fixes-for-a-proximity-sensor">aw96103: four fixes for a proximity sensor</h2>
+<p><em>iio <code>testing</code>, applied by Jonathan Cameron on 4 December 2026, marked for stable. Reviewed by Jonathan Cameron and Andy Shevchenko.</em></p>
+<p><strong>Bug.</strong> The Awinic AW96103/AW96105 driver had four separate problems:</p>
+<ul>
+<li>The DIFF registers are signed S21.10, but the value was divided as a <code>u32</code>, so a diff of -1 read back as 4194303.</li>
+<li>Without the optional <code>aw96103_0.bin</code> file, the driver only logged “No firmware.” and never loaded its built-in defaults, so the scan and the interrupts were never enabled.</li>
+<li>The configuration was loaded with <code>request_firmware_nowait()</code>, and nothing waited for the callback. If probe failed later (for example, no interrupt) or the device was unbound early, the devm-allocated driver data was freed while the callback still used it.</li>
+<li>Out-of-range debounce and hysteresis values were masked into their 2-bit fields, so 4 was written as 0 and -1 as 3.</li>
+</ul>
+<p><strong>Fix.</strong> Cast before dividing, fall back to the defaults when the file is missing, signal a completion at the end of the callback and wait for it in a devm action, and range-check the two fields:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>    ret <span class="op">=</span> devm_add_action_or_reset<span class="op">(</span>aw96103<span class="op">-&gt;</span>dev<span class="op">,</span> aw96103_wait_cfg_update<span class="op">,</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>                       aw96103<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Review.</strong> On v1, Andy pointed out that <code>regmap_read()</code> takes an <code>unsigned int</code>: “I would change the type and leave (int) casting.” Jonathan asked about the range check: “Maybe just use FIELD_FIT()? I think that should cover all eventualities?” It doesn’t on 32-bit (see the next section), so v2 kept the explicit check and explained why. Jonathan applied v2 without waiting for the <code>FIELD_FIT()</code> fix, and asked me to switch to it as a cleanup next cycle.</p>
+<p><strong>Lesson.</strong> A reviewer’s suggestion is worth testing, not just adopting. Here, testing it turned up a bug in a core helper.</p>
+</section>
+<section id="bitfield-field_fit-let-values-that-are-too-big-pass" class="level2">
+<h2 class="anchored" data-anchor-id="bitfield-field_fit-let-values-that-are-too-big-pass">bitfield: FIELD_FIT() let values that are too big pass</h2>
+<p><em>Yury Norov’s <code>bitmap-for-next</code>, applied on 5 December 2026. Suggested by Jonathan Cameron. Reviewed by Andy Shevchenko and Jonathan Cameron.</em></p>
+<p><strong>Bug.</strong> <code>FIELD_FIT()</code> shifted the value up into the field and then checked for bits outside the mask. Bits shifted past the top of the mask’s type were simply lost, so on 32-bit <code>FIELD_FIT(GENMASK(9, 8), BIT(24))</code> and <code>FIELD_FIT(GENMASK(9, 8), INT_MIN)</code> were true. For the aw96103 OUTDEB field, 1020 <code>int</code> values that don’t fit passed the check.</p>
+<p><strong>Fix.</strong> Shift the mask down instead, as <code>FIELD_MAX()</code> does, so nothing is lost:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>        <span class="op">!(((</span><span class="kw">typeof</span><span class="op">(</span>_mask<span class="op">))(</span>_val<span class="op">))</span> <span class="op">&amp;</span> <span class="op">~((</span>_mask<span class="op">)</span> <span class="op">&gt;&gt;</span> __bf_shf<span class="op">(</span>_mask<span class="op">)));</span> \</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A second patch adds kunit cases that fail with the old macro (on um and i386) and pass with the new one. Code generation is no worse: for a 2-bit field gcc <code>-m32</code> now emits a single compare against 3.</p>
+<p><strong>Review.</strong> In the aw96103 thread, Jonathan asked “I wonder if their is appetite to fix that?”, and Andy answered “Sounds like a bug in FIELD_FIT() to me that calls to be fixed.” On the series itself Andy wrote “I like the series”, and both gave a Reviewed-by. Yury applied it the next morning: “Added in bitmap-for-next, thanks!”</p>
+<p><strong>Lesson.</strong> When the maintainers are already asking whether the compiler output gets worse, put the generated instructions in the cover letter.</p>
 <p><em>Cover: Tux, by Larry Ewing, created with The GIMP.</em></p>
 
 

@@ -36,6 +36,12 @@ merged from here on: a short entry for each one, and a row in the
 | iio: imu: inv_mpu6050: use named initializers for temp in hw_info[] | iio (`testing`) | [v1](https://lore.kernel.org/all/20261018000924.758186-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=39508411b82d4dc29dd245bb471ec9ecc1111c9d) |
 | iio: light: bh1745: fix 16-bit register accesses | iio (`fixes-togreg`) | [v1](https://lore.kernel.org/all/20261116194214.45174-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261117110327.198084-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261118104534.159876-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261122032415.20042-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=fixes-togreg&id=4b80aeae372fc85e908cf3a823e06b145f419fb7) |
 | iio: proximity: sx9360: use an int array for the sampling frequency range | iio (`testing`) | [v1](https://lore.kernel.org/all/20261104175608.205872-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=ca86ac56df731396d65c0591d567c1e0a414fb2d) |
+| iio: proximity: aw96103: report negative proximity diff values | iio (`testing`) | [v1](https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=937434157f03c17dbb91a71d1f5563f2b52fc2e1) |
+| iio: proximity: aw96103: use the default configuration without firmware | iio (`testing`) | [v1](https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=f7f081b41b4be71ae61d1af0fcb4b714b881d8a7) |
+| iio: proximity: aw96103: wait for the configuration load before freeing | iio (`testing`) | [v1](https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=4632bc3426a0abc72775f53c526eaa1de4178328) |
+| iio: proximity: aw96103: reject out-of-range debounce and hysteresis values | iio (`testing`) | [v1](https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=a34e2b96bfbbcf74e0b03ac7e3fbd2099cf13e48) |
+| bitfield: make FIELD_FIT() check the value, not the shifted value | bitmap (`bitmap-for-next`) | [v1](https://lore.kernel.org/all/?q=s%3A%22FIELD_FIT%28%29+for+values+that+overflow+the+shift%22) · [commit](https://github.com/norov/linux/commit/8dc73bdb517487b97d4bff911dbfcca0ffa1701d) |
+| bitfield: kunit: test FIELD_FIT() with values that overflow the shift | bitmap (`bitmap-for-next`) | [v1](https://lore.kernel.org/all/?q=s%3A%22FIELD_FIT%28%29+for+values+that+overflow+the+shift%22) · [commit](https://github.com/norov/linux/commit/6de46ada1e657ef47098933a6a2c73dd6a9abcb3) |
 
 : Patches applied since the mentorship. {#tbl-results}
 
@@ -453,5 +459,69 @@ sampling-frequency fix had gone through `fixes-togreg`, and applied it three wee
 
 **Lesson.** A clean-up that touches lines a pending fix changes has to wait for that fix
 to reach the maintainer's development branch, so expect it to sit for a while.
+
+## aw96103: four fixes for a proximity sensor
+
+*iio `testing`, applied by Jonathan Cameron on 4 December 2026, marked for stable.
+Reviewed by Jonathan Cameron and Andy Shevchenko.*
+
+**Bug.** The Awinic AW96103/AW96105 driver had four separate problems:
+
+- The DIFF registers are signed S21.10, but the value was divided as a `u32`, so a diff
+  of -1 read back as 4194303.
+- Without the optional `aw96103_0.bin` file, the driver only logged "No firmware." and
+  never loaded its built-in defaults, so the scan and the interrupts were never enabled.
+- The configuration was loaded with `request_firmware_nowait()`, and nothing waited for
+  the callback. If probe failed later (for example, no interrupt) or the device was
+  unbound early, the devm-allocated driver data was freed while the callback still used it.
+- Out-of-range debounce and hysteresis values were masked into their 2-bit fields, so 4
+  was written as 0 and -1 as 3.
+
+**Fix.** Cast before dividing, fall back to the defaults when the file is missing,
+signal a completion at the end of the callback and wait for it in a devm action, and
+range-check the two fields:
+
+```c
+	ret = devm_add_action_or_reset(aw96103->dev, aw96103_wait_cfg_update,
+				       aw96103);
+```
+
+**Review.** On v1, Andy pointed out that `regmap_read()` takes an `unsigned int`: "I
+would change the type and leave (int) casting." Jonathan asked about the range check:
+"Maybe just use FIELD_FIT()? I think that should cover all eventualities?" It doesn't on
+32-bit (see the next section), so v2 kept the explicit check and explained why. Jonathan
+applied v2 without waiting for the `FIELD_FIT()` fix, and asked me to switch to it as a
+cleanup next cycle.
+
+**Lesson.** A reviewer's suggestion is worth testing, not just adopting. Here, testing
+it turned up a bug in a core helper.
+
+## bitfield: FIELD_FIT() let values that are too big pass
+
+*Yury Norov's `bitmap-for-next`, applied on 5 December 2026. Suggested by Jonathan
+Cameron. Reviewed by Andy Shevchenko and Jonathan Cameron.*
+
+**Bug.** `FIELD_FIT()` shifted the value up into the field and then checked for bits
+outside the mask. Bits shifted past the top of the mask's type were simply lost, so on
+32-bit `FIELD_FIT(GENMASK(9, 8), BIT(24))` and `FIELD_FIT(GENMASK(9, 8), INT_MIN)` were
+true. For the aw96103 OUTDEB field, 1020 `int` values that don't fit passed the check.
+
+**Fix.** Shift the mask down instead, as `FIELD_MAX()` does, so nothing is lost:
+
+```c
+		!(((typeof(_mask))(_val)) & ~((_mask) >> __bf_shf(_mask))); \
+```
+
+A second patch adds kunit cases that fail with the old macro (on um and i386) and pass
+with the new one. Code generation is no worse: for a 2-bit field gcc `-m32` now emits a
+single compare against 3.
+
+**Review.** In the aw96103 thread, Jonathan asked "I wonder if their is appetite to fix
+that?", and Andy answered "Sounds like a bug in FIELD_FIT() to me that calls to be fixed."
+On the series itself Andy wrote "I like the series", and both gave a Reviewed-by. Yury
+applied it the next morning: "Added in bitmap-for-next, thanks!"
+
+**Lesson.** When the maintainers are already asking whether the compiler output gets
+worse, put the generated instructions in the cover letter.
 
 *Cover: Tux, by Larry Ewing, created with The GIMP.*
