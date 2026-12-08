@@ -13,9 +13,11 @@ Arnav Kapoor and Junyong Lee.<br>
 Accepted at the QC+AI Workshop (Quantum Computing and Artificial Intelligence) at AAAI 2027,
 Montréal, December 2026. Code: [qmaml-hep](https://github.com/arnavk23/qmaml-hep).
 
-## Submitted
-
 **When is local circuit rewriting optimal? Proven optima from all 92,897,280 three-qubit Cliffords**<br>
 Arnav Kapoor.<br>
-Submitted as a poster to QIP 2027 (Quantum Information Processing), November 2026.
+Accepted as a poster at QIP 2027 (Quantum Information Processing), Singapore, December 2026.
 Code: [qcr](https://github.com/arnavk23/qcr).
+
+## Submitted
+
+None yet.

@@ -42,6 +42,15 @@ merged from here on: a short entry for each one, and a row in the
 | iio: proximity: aw96103: reject out-of-range debounce and hysteresis values | iio (`testing`) | [v1](https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=a34e2b96bfbbcf74e0b03ac7e3fbd2099cf13e48) |
 | bitfield: make FIELD_FIT() check the value, not the shifted value | bitmap (`bitmap-for-next`) | [v1](https://lore.kernel.org/all/?q=s%3A%22FIELD_FIT%28%29+for+values+that+overflow+the+shift%22) · [commit](https://github.com/norov/linux/commit/8dc73bdb517487b97d4bff911dbfcca0ffa1701d) |
 | bitfield: kunit: test FIELD_FIT() with values that overflow the shift | bitmap (`bitmap-for-next`) | [v1](https://lore.kernel.org/all/?q=s%3A%22FIELD_FIT%28%29+for+values+that+overflow+the+shift%22) · [commit](https://github.com/norov/linux/commit/6de46ada1e657ef47098933a6a2c73dd6a9abcb3) |
+| iio: proximity: sx_common: fix raw reads while the trigger is in use | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=0275dae744ab039b35c8d839d61383733e77cba1) |
+| iio: proximity: sx9324: fix proximity threshold writes | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=20743bd7268ad923ac64c8c143e63b832c887ed8) |
+| iio: proximity: sx9324: reject negative hysteresis values | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=aecab3458eb83029ec073b4846ad1f48b9f261ae) |
+| iio: proximity: sx9360: fix hardware gain encoding | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=eafdebec839970d969132aec6f2fa86fcab53f90) |
+| iio: proximity: sx9360: fix proximity threshold writes | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=4f9c800fac4715254f2befb4cd6eee553e45fbb8) |
+| iio: proximity: sx9360: reject negative hysteresis values | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=df2dda0580b654c9225a2f8483bd579299f451c4) |
+| iio: proximity: sx9310: reject fractional event values | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261206161819.300987-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=8cab3afad1d27bb0e63f4673780db7cb78b1394a) |
+| iio: proximity: sx9324: reject fractional event values | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261206161819.300987-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=f2a96b66ec45f1495536083d1fd9d1633c28e686) |
+| iio: proximity: sx9360: reject fractional event values | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261206161819.300987-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=ae138e1c58499e222ef48a78e68152e85da518bd) |
 
 : Patches applied since the mentorship. {#tbl-results}
 
@@ -523,5 +532,75 @@ applied it the next morning: "Added in bitmap-for-next, thanks!"
 
 **Lesson.** When the maintainers are already asking whether the compiler output gets
 worse, put the generated instructions in the cover letter.
+
+## sx93xx: stale raw reads, thresholds that drifted, and a gain off by one
+
+*iio `togreg`, applied by Jonathan Cameron on 6 December 2026, marked for stable.
+Reviewed on the list by Andy Shevchenko.*
+
+**Bug.** Six bugs in the Semtech SX9310/SX9324/SX9360 drivers:
+
+- `sx_common_read_proximity()` reset its "conversion done" completion only after waiting
+  on it. If another IIO device was using the sensor's trigger, or an earlier read had been
+  interrupted, a stale `complete()` was still pending, so the next raw read returned old
+  data at once. The read also turned the conversion interrupt off when done, which stopped
+  the trigger for the other device.
+- The sx9324 and sx9360 threshold registers read back as `r * r / 2`, which rounds down
+  for odd `r`, but writes converted back with `int_sqrt(2 * val)`. So writing back the
+  value just read lowered the threshold by one step for 127 of the 256 register values.
+  Negative values wrapped around and were written as small thresholds.
+- In both drivers a negative hysteresis was copied into an `unsigned int`, passed the
+  range check as a huge number, and set the largest hysteresis.
+- The sx9360 gain field holds `ilog2(gain) + 1`, but the driver used `ilog2(gain)`, so
+  every gain was off by one and the default set a reserved bit. sx9324 had the same bug
+  and was fixed in 2022; sx9360 was copied from it before that fix.
+
+**Fix.** Reset the completion before enabling the interrupt and leave it on while the
+trigger is in use. Invert the threshold formula exactly. Reject negative values before
+converting them. Use the same gain encoding as sx9324:
+
+```c
+	/* Inverse of read_thresh(), so that writing back a read value is a no-op */
+	if (val > 1)
+		val = int_sqrt(2 * val + 1);
+```
+
+**Review.** Andy pushed hard on the threshold patches. My v1 message said an odd `r`
+reads back as `(r * r - 1) / 2`, and he replied: *"No, it's r²/2 but in integer
+arithmetics."* The result is the same, but *"the reasoning is wrong."* On the hysteresis
+patches he wrote: *"you are checking variable after its use."* It took four versions.
+Jonathan then queued them *"for next merge cycle + mark them for stable to get backported
+after that."*
+
+**Lesson.** For an arithmetic fix, describe the computation exactly as the code does it,
+including where integer division rounds, and check the whole input range. Here I checked
+every value from 0 to 65535.
+
+## sx93xx: fractional event values
+
+*iio `togreg`, applied by Jonathan Cameron on 7 December 2026. Suggested by Jonathan
+Cameron. Reviewed by Joshua Crofts.*
+
+**Bug.** While reviewing the hysteresis fix, Jonathan noticed that nothing checked `val2`:
+*"Should probably also reject val2 != 0 to avoid odd things like -0.999999 being accepted
+as meaning 0."* The thresholds, periods and hysteresis of all three drivers are integers,
+but the IIO core parses writes as integer plus micro, so `1.5` was stored as `1`.
+
+**Fix.** One check at the top of each `write_event_val()`:
+
+```c
+	/* All event values are integers */
+	if (val2 != 0)
+		return -ERANGE;
+```
+
+**Review.** v1 returned `-EINVAL`. Andy said *"ERANGE is better"*, so v2 used it.
+Jonathan applied v2 and said he wouldn't argue it further: *"this passes my good enough
+test and I don't really want to bikeshed the return code for ever!"* He also added: *"I
+just don't want patches fixing this case to report -ERANGE across the tree!"*
+
+**Lesson.** When a reviewer's suggestion for one driver isn't what the maintainer wants
+everywhere, follow the maintainer for later patches. My aw96103 version of this fix
+returns `-EINVAL`.
 
 *Cover: Tux, by Larry Ewing, created with The GIMP.*

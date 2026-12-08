@@ -154,6 +154,51 @@ Table&nbsp;1: Patches applied since the mentorship.
 <td>bitmap (<code>bitmap-for-next</code>)</td>
 <td><a href="https://lore.kernel.org/all/?q=s%3A%22FIELD_FIT%28%29+for+values+that+overflow+the+shift%22">v1</a> · <a href="https://github.com/norov/linux/commit/6de46ada1e657ef47098933a6a2c73dd6a9abcb3">commit</a></td>
 </tr>
+<tr class="even">
+<td>iio: proximity: sx_common: fix raw reads while the trigger is in use</td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/">v3</a> · <a href="https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/">v4</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=0275dae744ab039b35c8d839d61383733e77cba1">commit</a></td>
+</tr>
+<tr class="odd">
+<td>iio: proximity: sx9324: fix proximity threshold writes</td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/">v3</a> · <a href="https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/">v4</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=20743bd7268ad923ac64c8c143e63b832c887ed8">commit</a></td>
+</tr>
+<tr class="even">
+<td>iio: proximity: sx9324: reject negative hysteresis values</td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/">v3</a> · <a href="https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/">v4</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=aecab3458eb83029ec073b4846ad1f48b9f261ae">commit</a></td>
+</tr>
+<tr class="odd">
+<td>iio: proximity: sx9360: fix hardware gain encoding</td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/">v3</a> · <a href="https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/">v4</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=eafdebec839970d969132aec6f2fa86fcab53f90">commit</a></td>
+</tr>
+<tr class="even">
+<td>iio: proximity: sx9360: fix proximity threshold writes</td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/">v3</a> · <a href="https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/">v4</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=4f9c800fac4715254f2befb4cd6eee553e45fbb8">commit</a></td>
+</tr>
+<tr class="odd">
+<td>iio: proximity: sx9360: reject negative hysteresis values</td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/">v3</a> · <a href="https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/">v4</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=df2dda0580b654c9225a2f8483bd579299f451c4">commit</a></td>
+</tr>
+<tr class="even">
+<td>iio: proximity: sx9310: reject fractional event values</td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261206161819.300987-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=8cab3afad1d27bb0e63f4673780db7cb78b1394a">commit</a></td>
+</tr>
+<tr class="odd">
+<td>iio: proximity: sx9324: reject fractional event values</td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261206161819.300987-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=f2a96b66ec45f1495536083d1fd9d1633c28e686">commit</a></td>
+</tr>
+<tr class="even">
+<td>iio: proximity: sx9360: reject fractional event values</td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261206161819.300987-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=ae138e1c58499e222ef48a78e68152e85da518bd">commit</a></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -793,6 +838,81 @@ font-style: inherit;">)));</span> \</span></code></pre></div></div>
 <p>A second patch adds kunit cases that fail with the old macro (on um and i386) and pass with the new one. Code generation is no worse: for a 2-bit field gcc <code>-m32</code> now emits a single compare against 3.</p>
 <p><strong>Review.</strong> In the aw96103 thread, Jonathan asked “I wonder if their is appetite to fix that?”, and Andy answered “Sounds like a bug in FIELD_FIT() to me that calls to be fixed.” On the series itself Andy wrote “I like the series”, and both gave a Reviewed-by. Yury applied it the next morning: “Added in bitmap-for-next, thanks!”</p>
 <p><strong>Lesson.</strong> When the maintainers are already asking whether the compiler output gets worse, put the generated instructions in the cover letter.</p>
+</section>
+<section id="sx93xx-stale-raw-reads-thresholds-that-drifted-and-a-gain-off-by-one" class="level2">
+<h2 class="anchored" data-anchor-id="sx93xx-stale-raw-reads-thresholds-that-drifted-and-a-gain-off-by-one">sx93xx: stale raw reads, thresholds that drifted, and a gain off by one</h2>
+<p><em>iio <code>togreg</code>, applied by Jonathan Cameron on 6 December 2026, marked for stable. Reviewed on the list by Andy Shevchenko.</em></p>
+<p><strong>Bug.</strong> Six bugs in the Semtech SX9310/SX9324/SX9360 drivers:</p>
+<ul>
+<li><code>sx_common_read_proximity()</code> reset its “conversion done” completion only after waiting on it. If another IIO device was using the sensor’s trigger, or an earlier read had been interrupted, a stale <code>complete()</code> was still pending, so the next raw read returned old data at once. The read also turned the conversion interrupt off when done, which stopped the trigger for the other device.</li>
+<li>The sx9324 and sx9360 threshold registers read back as <code>r * r / 2</code>, which rounds down for odd <code>r</code>, but writes converted back with <code>int_sqrt(2 * val)</code>. So writing back the value just read lowered the threshold by one step for 127 of the 256 register values. Negative values wrapped around and were written as small thresholds.</li>
+<li>In both drivers a negative hysteresis was copied into an <code>unsigned int</code>, passed the range check as a huge number, and set the largest hysteresis.</li>
+<li>The sx9360 gain field holds <code>ilog2(gain) + 1</code>, but the driver used <code>ilog2(gain)</code>, so every gain was off by one and the default set a reserved bit. sx9324 had the same bug and was fixed in 2022; sx9360 was copied from it before that fix.</li>
+</ul>
+<p><strong>Fix.</strong> Reset the completion before enabling the interrupt and leave it on while the trigger is in use. Invert the threshold formula exactly. Reject negative values before converting them. Use the same gain encoding as sx9324:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" style="background: #f1f3f5;"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb16-1">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/* Inverse of read_thresh(), so that writing back a read value is a no-op */</span></span>
+<span id="cb16-2">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">(</span>val <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">)</span></span>
+<span id="cb16-3">        val <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> int_sqrt<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">(</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> val <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">);</span></span></code></pre></div></div>
+<p><strong>Review.</strong> Andy pushed hard on the threshold patches. My v1 message said an odd <code>r</code> reads back as <code>(r * r - 1) / 2</code>, and he replied: <em>“No, it’s r²/2 but in integer arithmetics.”</em> The result is the same, but <em>“the reasoning is wrong.”</em> On the hysteresis patches he wrote: <em>“you are checking variable after its use.”</em> It took four versions. Jonathan then queued them <em>“for next merge cycle + mark them for stable to get backported after that.”</em></p>
+<p><strong>Lesson.</strong> For an arithmetic fix, describe the computation exactly as the code does it, including where integer division rounds, and check the whole input range. Here I checked every value from 0 to 65535.</p>
+</section>
+<section id="sx93xx-fractional-event-values" class="level2">
+<h2 class="anchored" data-anchor-id="sx93xx-fractional-event-values">sx93xx: fractional event values</h2>
+<p><em>iio <code>togreg</code>, applied by Jonathan Cameron on 7 December 2026. Suggested by Jonathan Cameron. Reviewed by Joshua Crofts.</em></p>
+<p><strong>Bug.</strong> While reviewing the hysteresis fix, Jonathan noticed that nothing checked <code>val2</code>: <em>“Should probably also reject val2 != 0 to avoid odd things like -0.999999 being accepted as meaning 0.”</em> The thresholds, periods and hysteresis of all three drivers are integers, but the IIO core parses writes as integer plus micro, so <code>1.5</code> was stored as <code>1</code>.</p>
+<p><strong>Fix.</strong> One check at the top of each <code>write_event_val()</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17" style="background: #f1f3f5;"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb17-1">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/* All event values are integers */</span></span>
+<span id="cb17-2">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">(</span>val2 <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">)</span></span>
+<span id="cb17-3">        <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>ERANGE<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span></span></code></pre></div></div>
+<p><strong>Review.</strong> v1 returned <code>-EINVAL</code>. Andy said <em>“ERANGE is better”</em>, so v2 used it. Jonathan applied v2 and said he wouldn’t argue it further: <em>“this passes my good enough test and I don’t really want to bikeshed the return code for ever!”</em> He also added: <em>“I just don’t want patches fixing this case to report -ERANGE across the tree!”</em></p>
+<p><strong>Lesson.</strong> When a reviewer’s suggestion for one driver isn’t what the maintainer wants everywhere, follow the maintainer for later patches. My aw96103 version of this fix returns <code>-EINVAL</code>.</p>
 <p><em>Cover: Tux, by Larry Ewing, created with The GIMP.</em></p>
 
 
