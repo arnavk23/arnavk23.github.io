@@ -5,8 +5,6 @@ date: 2026-11-13
 draft: false
 categories: [linux-kernel, iio, networking, audio, open-source]
 image: cover.png
-toc: true
-toc-location: right
 ---
 
 My [LFX Linux Kernel Bug Fixing Mentorship](https://wiki.linuxfoundation.org/lkmp)
@@ -19,42 +17,42 @@ merged from here on: a short entry for each one, and a row in the
 
 | Patch | Tree | Links |
 |---|---|---|
-| vmxnet3: stop DMA mapping the adapter structure | net-next | [v1](https://lore.kernel.org/all/20261021221221.502428-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261110154048.143227-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git/commit/?id=42abea827cf2876e5e678db632d0965780e57706) |
-| dt-bindings: iio: adc: xlnx,zynqmp-ams: limit external channels to 30-50 | iio (`togreg`) | [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=9c1cd6db6732aa8d1837a9e081f5c1f2e3ff10ce) |
-| iio: adc: xilinx-ams: fix out-of-bounds accesses when parsing channels | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261021225356.625288-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261023185652.195025-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=1f655751d7bee1406186c9968e81fbc104a7f076) |
-| iio: proximity: sx9310: reject out-of-range hardware gain values | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261107111710.442318-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261109165200.305266-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261111164041.341776-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=b33afe82260666aa3db53a954ed9acab73fcfb6f) |
-| iio: proximity: sx9360: reject out-of-range hardware gain values | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261107111710.442318-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261109165200.305266-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261111164041.341776-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=32122526491e3aab20476e1a30a6d45fe4dff443) |
-| iio: proximity: sx9324: reject reserved gain values on read | iio (`togreg`) | [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=28711bd660bd176edec37d39e890e4a2c57835e6) |
-| iio: proximity: sx9310: fix semtech,proxraw-strength = <0> | iio (`togreg`) | [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=56afa57ac23c97b5c311c83f9da86bb907e7c8a1) |
-| ALSA: hda/realtek: Don't apply the Legion Slim 7 quirk to Lenovo V14 G2 ITL | mainline | [v1](https://lore.kernel.org/all/20261116195503.11530-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=a7c800982bd0cc704a92c3b616e8bb049f2e68fa) |
-| platform/x86: ideapad-laptop: Add V14 G2 ITL to ideapad_dytc_v4_allow_table[] | platform-drivers-x86 (`review-ilpo-next`) | [commit](https://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86.git/commit/?h=review-ilpo-next&id=f60911c0c21228b5c2b28630b24441c8ae68ee62) |
-| iio: proximity: sx9310: keep the IRQ balanced across suspend and resume | iio (`testing`) | [v1](https://lore.kernel.org/all/20261026100322.16720-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261026112342.65917-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261028220444.70121-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261101102518.22757-1-kapoorarnav43@gmail.com/) · [v5](https://lore.kernel.org/all/20261114073601.23404-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=1268d9bc9ebe06cf520df75e5f4d9183d8321412) |
-| iio: proximity: sx9324: keep the IRQ balanced across suspend and resume | iio (`testing`) | [v1](https://lore.kernel.org/all/20261026100322.16720-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261026112342.65917-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261028220444.70121-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261101102518.22757-1-kapoorarnav43@gmail.com/) · [v5](https://lore.kernel.org/all/20261114073601.23404-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=554f6cecdb29eb91509dd7e374f954d4b027f4e7) |
-| iio: proximity: sx9360: keep the IRQ balanced across suspend and resume | iio (`testing`) | [v1](https://lore.kernel.org/all/20261026100322.16720-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261026112342.65917-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261028220444.70121-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261101102518.22757-1-kapoorarnav43@gmail.com/) · [v5](https://lore.kernel.org/all/20261114073601.23404-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=f2cbef9101b9fc979a324bb1242b8b802a2484b6) |
-| ASoC: SOF: control: reject out-of-range enum values | sound (broonie `for-7.4`) | [v1](https://lore.kernel.org/all/20261117105953.188645-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261118103129.113970-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git/commit/?h=for-7.4&id=3092b9e481fedc413bf7acda9edc04b0bd8cb28a) |
-| ALSA: hda: reject invalid values in the IEC958 switch put callbacks | sound (`for-next`) | [v1](https://lore.kernel.org/all/20261123170203.243633-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound.git/commit/?h=for-next&id=c871dbdeacfbb8a48d90406b8a96f3c41c3924b5) |
-| iio: imu: inv_mpu6050: use named initializers for temp in hw_info[] | iio (`testing`) | [v1](https://lore.kernel.org/all/20261018000924.758186-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=39508411b82d4dc29dd245bb471ec9ecc1111c9d) |
-| iio: light: bh1745: fix 16-bit register accesses | iio (`fixes-togreg`) | [v1](https://lore.kernel.org/all/20261116194214.45174-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261117110327.198084-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261118104534.159876-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261122032415.20042-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=fixes-togreg&id=4b80aeae372fc85e908cf3a823e06b145f419fb7) |
-| iio: proximity: sx9360: use an int array for the sampling frequency range | iio (`testing`) | [v1](https://lore.kernel.org/all/20261104175608.205872-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=ca86ac56df731396d65c0591d567c1e0a414fb2d) |
-| iio: proximity: aw96103: report negative proximity diff values | iio (`testing`) | [v1](https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=937434157f03c17dbb91a71d1f5563f2b52fc2e1) |
-| iio: proximity: aw96103: use the default configuration without firmware | iio (`testing`) | [v1](https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=f7f081b41b4be71ae61d1af0fcb4b714b881d8a7) |
-| iio: proximity: aw96103: wait for the configuration load before freeing | iio (`testing`) | [v1](https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=4632bc3426a0abc72775f53c526eaa1de4178328) |
-| iio: proximity: aw96103: reject out-of-range debounce and hysteresis values | iio (`testing`) | [v1](https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=a34e2b96bfbbcf74e0b03ac7e3fbd2099cf13e48) |
-| bitfield: make FIELD_FIT() check the value, not the shifted value | bitmap (`bitmap-for-next`) | [v1](https://lore.kernel.org/all/?q=s%3A%22FIELD_FIT%28%29+for+values+that+overflow+the+shift%22) · [commit](https://github.com/norov/linux/commit/8dc73bdb517487b97d4bff911dbfcca0ffa1701d) |
-| bitfield: kunit: test FIELD_FIT() with values that overflow the shift | bitmap (`bitmap-for-next`) | [v1](https://lore.kernel.org/all/?q=s%3A%22FIELD_FIT%28%29+for+values+that+overflow+the+shift%22) · [commit](https://github.com/norov/linux/commit/6de46ada1e657ef47098933a6a2c73dd6a9abcb3) |
-| iio: proximity: sx_common: fix raw reads while the trigger is in use | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=0275dae744ab039b35c8d839d61383733e77cba1) |
-| iio: proximity: sx9324: fix proximity threshold writes | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=20743bd7268ad923ac64c8c143e63b832c887ed8) |
-| iio: proximity: sx9324: reject negative hysteresis values | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=aecab3458eb83029ec073b4846ad1f48b9f261ae) |
-| iio: proximity: sx9360: fix hardware gain encoding | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=eafdebec839970d969132aec6f2fa86fcab53f90) |
-| iio: proximity: sx9360: fix proximity threshold writes | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=4f9c800fac4715254f2befb4cd6eee553e45fbb8) |
-| iio: proximity: sx9360: reject negative hysteresis values | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=df2dda0580b654c9225a2f8483bd579299f451c4) |
-| iio: proximity: sx9310: reject fractional event values | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261206161819.300987-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=8cab3afad1d27bb0e63f4673780db7cb78b1394a) |
-| iio: proximity: sx9324: reject fractional event values | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261206161819.300987-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=f2a96b66ec45f1495536083d1fd9d1633c28e686) |
-| iio: proximity: sx9360: reject fractional event values | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261206161819.300987-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=ae138e1c58499e222ef48a78e68152e85da518bd) |
+| [vmxnet3: stop DMA mapping the adapter structure](#vmxnet3) | net-next | [v1](https://lore.kernel.org/all/20261021221221.502428-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261110154048.143227-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git/commit/?id=42abea827cf2876e5e678db632d0965780e57706) |
+| [dt-bindings: iio: adc: xlnx,zynqmp-ams: limit external channels to 30-50](#xilinx-ams) | iio (`togreg`) | [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=9c1cd6db6732aa8d1837a9e081f5c1f2e3ff10ce) |
+| [iio: adc: xilinx-ams: fix out-of-bounds accesses when parsing channels](#xilinx-ams) | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261021225356.625288-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261023185652.195025-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=1f655751d7bee1406186c9968e81fbc104a7f076) |
+| [iio: proximity: sx9310: reject out-of-range hardware gain values](#sx9310-sx9360-gain) | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261107111710.442318-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261109165200.305266-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261111164041.341776-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=b33afe82260666aa3db53a954ed9acab73fcfb6f) |
+| [iio: proximity: sx9360: reject out-of-range hardware gain values](#sx9310-sx9360-gain) | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261107111710.442318-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261109165200.305266-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261111164041.341776-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=32122526491e3aab20476e1a30a6d45fe4dff443) |
+| [iio: proximity: sx9324: reject reserved gain values on read](#sx9324-read-gain) | iio (`togreg`) | [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=28711bd660bd176edec37d39e890e4a2c57835e6) |
+| [iio: proximity: sx9310: fix semtech,proxraw-strength = <0>](#sx9310-proxraw-strength) | iio (`togreg`) | [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=56afa57ac23c97b5c311c83f9da86bb907e7c8a1) |
+| [ALSA: hda/realtek: Don't apply the Legion Slim 7 quirk to Lenovo V14 G2 ITL](#alsa-legion-quirk) | mainline | [v1](https://lore.kernel.org/all/20261116195503.11530-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=a7c800982bd0cc704a92c3b616e8bb049f2e68fa) |
+| [platform/x86: ideapad-laptop: Add V14 G2 ITL to ideapad_dytc_v4_allow_table[]](#ideapad-dytc) | platform-drivers-x86 (`review-ilpo-next`) | [commit](https://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86.git/commit/?h=review-ilpo-next&id=f60911c0c21228b5c2b28630b24441c8ae68ee62) |
+| [iio: proximity: sx9310: keep the IRQ balanced across suspend and resume](#sx93xx-suspend-irq) | iio (`testing`) | [v1](https://lore.kernel.org/all/20261026100322.16720-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261026112342.65917-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261028220444.70121-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261101102518.22757-1-kapoorarnav43@gmail.com/) · [v5](https://lore.kernel.org/all/20261114073601.23404-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=1268d9bc9ebe06cf520df75e5f4d9183d8321412) |
+| [iio: proximity: sx9324: keep the IRQ balanced across suspend and resume](#sx93xx-suspend-irq) | iio (`testing`) | [v1](https://lore.kernel.org/all/20261026100322.16720-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261026112342.65917-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261028220444.70121-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261101102518.22757-1-kapoorarnav43@gmail.com/) · [v5](https://lore.kernel.org/all/20261114073601.23404-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=554f6cecdb29eb91509dd7e374f954d4b027f4e7) |
+| [iio: proximity: sx9360: keep the IRQ balanced across suspend and resume](#sx93xx-suspend-irq) | iio (`testing`) | [v1](https://lore.kernel.org/all/20261026100322.16720-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261026112342.65917-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261028220444.70121-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261101102518.22757-1-kapoorarnav43@gmail.com/) · [v5](https://lore.kernel.org/all/20261114073601.23404-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=f2cbef9101b9fc979a324bb1242b8b802a2484b6) |
+| [ASoC: SOF: control: reject out-of-range enum values](#sof-enum) | sound (broonie `for-7.4`) | [v1](https://lore.kernel.org/all/20261117105953.188645-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261118103129.113970-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git/commit/?h=for-7.4&id=3092b9e481fedc413bf7acda9edc04b0bd8cb28a) |
+| [ALSA: hda: reject invalid values in the IEC958 switch put callbacks](#hda-iec958) | sound (`for-next`) | [v1](https://lore.kernel.org/all/20261123170203.243633-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound.git/commit/?h=for-next&id=c871dbdeacfbb8a48d90406b8a96f3c41c3924b5) |
+| [iio: imu: inv_mpu6050: use named initializers for temp in hw_info[]](#inv-mpu6050) | iio (`testing`) | [v1](https://lore.kernel.org/all/20261018000924.758186-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=39508411b82d4dc29dd245bb471ec9ecc1111c9d) |
+| [iio: light: bh1745: fix 16-bit register accesses](#bh1745) | iio (`fixes-togreg`) | [v1](https://lore.kernel.org/all/20261116194214.45174-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261117110327.198084-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261118104534.159876-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261122032415.20042-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=fixes-togreg&id=4b80aeae372fc85e908cf3a823e06b145f419fb7) |
+| [iio: proximity: sx9360: use an int array for the sampling frequency range](#sx9360-int-array) | iio (`testing`) | [v1](https://lore.kernel.org/all/20261104175608.205872-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=ca86ac56df731396d65c0591d567c1e0a414fb2d) |
+| [iio: proximity: aw96103: report negative proximity diff values](#aw96103) | iio (`testing`) | [v1](https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=937434157f03c17dbb91a71d1f5563f2b52fc2e1) |
+| [iio: proximity: aw96103: use the default configuration without firmware](#aw96103) | iio (`testing`) | [v1](https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=f7f081b41b4be71ae61d1af0fcb4b714b881d8a7) |
+| [iio: proximity: aw96103: wait for the configuration load before freeing](#aw96103) | iio (`testing`) | [v1](https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=4632bc3426a0abc72775f53c526eaa1de4178328) |
+| [iio: proximity: aw96103: reject out-of-range debounce and hysteresis values](#aw96103) | iio (`testing`) | [v1](https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&id=a34e2b96bfbbcf74e0b03ac7e3fbd2099cf13e48) |
+| [bitfield: make FIELD_FIT() check the value, not the shifted value](#field-fit) | bitmap (`bitmap-for-next`) | [v1](https://lore.kernel.org/all/?q=s%3A%22FIELD_FIT%28%29+for+values+that+overflow+the+shift%22) · [commit](https://github.com/norov/linux/commit/8dc73bdb517487b97d4bff911dbfcca0ffa1701d) |
+| [bitfield: kunit: test FIELD_FIT() with values that overflow the shift](#field-fit) | bitmap (`bitmap-for-next`) | [v1](https://lore.kernel.org/all/?q=s%3A%22FIELD_FIT%28%29+for+values+that+overflow+the+shift%22) · [commit](https://github.com/norov/linux/commit/6de46ada1e657ef47098933a6a2c73dd6a9abcb3) |
+| [iio: proximity: sx_common: fix raw reads while the trigger is in use](#sx93xx-raw-reads-thresholds) | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=0275dae744ab039b35c8d839d61383733e77cba1) |
+| [iio: proximity: sx9324: fix proximity threshold writes](#sx93xx-raw-reads-thresholds) | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=20743bd7268ad923ac64c8c143e63b832c887ed8) |
+| [iio: proximity: sx9324: reject negative hysteresis values](#sx93xx-raw-reads-thresholds) | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=aecab3458eb83029ec073b4846ad1f48b9f261ae) |
+| [iio: proximity: sx9360: fix hardware gain encoding](#sx93xx-raw-reads-thresholds) | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=eafdebec839970d969132aec6f2fa86fcab53f90) |
+| [iio: proximity: sx9360: fix proximity threshold writes](#sx93xx-raw-reads-thresholds) | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=4f9c800fac4715254f2befb4cd6eee553e45fbb8) |
+| [iio: proximity: sx9360: reject negative hysteresis values](#sx93xx-raw-reads-thresholds) | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261116205320.26070-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261122074649.239441-1-kapoorarnav43@gmail.com/) · [v3](https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/) · [v4](https://lore.kernel.org/all/20261204162221.923093-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=df2dda0580b654c9225a2f8483bd579299f451c4) |
+| [iio: proximity: sx9310: reject fractional event values](#sx93xx-fractional) | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261206161819.300987-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=8cab3afad1d27bb0e63f4673780db7cb78b1394a) |
+| [iio: proximity: sx9324: reject fractional event values](#sx93xx-fractional) | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261206161819.300987-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=f2a96b66ec45f1495536083d1fd9d1633c28e686) |
+| [iio: proximity: sx9360: reject fractional event values](#sx93xx-fractional) | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261206161819.300987-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=ae138e1c58499e222ef48a78e68152e85da518bd) |
 
 : Patches applied since the mentorship. {#tbl-results}
 
-## vmxnet3: a DMA mapping of memory that can't be mapped
+## vmxnet3: a DMA mapping of memory that can't be mapped {#vmxnet3}
 
 *net-next, applied by Jakub Kicinski on 12 November 2026. Reviewed by Simon Horman.*
 
@@ -90,7 +88,7 @@ later.
 **Lesson.** A fuzzer report isn't automatically a stable fix, and one weak argument in
 a commit message is the one the reviewer replies to.
 
-## xilinx-ams: more channels than the buffer has room for
+## xilinx-ams: more channels than the buffer has room for {#xilinx-ams}
 
 *iio `togreg`, applied by Jonathan Cameron on 14 November 2026. Reviewed by Sai
 Krishna Potthuri, binding acked by Krzysztof Kozlowski.*
@@ -126,7 +124,7 @@ itself was too permissive. v3 became a two-patch series, with the binding limite
 **Lesson.** The bounds check stops the overflow, but the hardware's owner knew why the
 bad input existed at all.
 
-## sx9310 and sx9360: gains that wrapped around
+## sx9310 and sx9360: gains that wrapped around {#sx9310-sx9360-gain}
 
 *iio `togreg`, applied by Jonathan Cameron on 14 November 2026. Reviewed by Andy
 Shevchenko.*
@@ -160,7 +158,7 @@ values between the supported gains down, so the ABI doesn't change, and Andy ask
 **Lesson.** Rejecting bad input can still break userspace, so reject only what was
 never meaningful.
 
-## sx9324: a range check that could never fire
+## sx9324: a range check that could never fire {#sx9324-read-gain}
 
 *iio `togreg`, applied by Jonathan Cameron on 15 November 2026. Reviewed by Joshua
 Crofts.*
@@ -191,7 +189,7 @@ Compile-tested only, as I don't have SX9324 hardware.
 **Lesson.** A condition in an `else` branch inherits the opposite of the `if`, so read
 it with that in mind.
 
-## sx9310: "off" selected the strongest filter
+## sx9310: "off" selected the strongest filter {#sx9310-proxraw-strength}
 
 *iio `togreg`, applied by Jonathan Cameron on 15 November 2026.*
 
@@ -217,7 +215,7 @@ code 3, and after it 0 gives 0.
 **Lesson.** `ilog2(0)` was behind the gain bugs above too, so once a bad pattern turns
 up in a driver family it's worth searching for the rest.
 
-## ALSA: my laptop was matched as a Legion
+## ALSA: my laptop was matched as a Legion {#alsa-legion-quirk}
 
 *sound `for-linus`, applied by Takashi Iwai on 17 November 2026.*
 
@@ -248,7 +246,7 @@ microphones worked as before.
 **Lesson.** My own `dmesg` is a good place to look for bugs, and having the hardware
 made the patch easy to test and to accept.
 
-## ideapad-laptop: power profiles for my laptop
+## ideapad-laptop: power profiles for my laptop {#ideapad-dytc}
 
 *platform-drivers-x86 `review-ilpo-next`, applied by Ilpo Järvinen on 19 November 2026.
 Reviewed by Rong Zhang.*
@@ -281,7 +279,7 @@ Windows, since then the Linux side could be improved too.
 **Lesson.** A warning that appears on every boot is a bug report waiting to be
 written, and measured numbers make a one-line table entry easy to accept.
 
-## sx93xx: an interrupt left off after a failed suspend
+## sx93xx: an interrupt left off after a failed suspend {#sx93xx-suspend-irq}
 
 *iio `testing`, applied by Jonathan Cameron on 22 November 2026 and marked for stable.
 Three patches, one per driver.*
@@ -324,7 +322,7 @@ should be very rare.
 **Lesson.** An error path has to undo exactly what was done before it, and the order of
 the undo matters as much as the undo itself.
 
-## SOF: enum items past the end of the list
+## SOF: enum items past the end of the list {#sof-enum}
 
 *sound (Mark Brown's `for-7.4`), applied by Mark Brown on 23 November 2026.*
 
@@ -355,7 +353,7 @@ gave no case that needed the patch. So v2 was just the enum check, and Mark appl
 **Lesson.** Test the claim in the commit message as well as the code. Here the test
 showed the reason I gave was wrong, and a whole patch went away.
 
-## HDA: IEC958 switches that took any value
+## HDA: IEC958 switches that took any value {#hda-iec958}
 
 *sound `for-next`, applied by Takashi Iwai on 24 November 2026. Tested by HyeongJun An.*
 
@@ -383,7 +381,7 @@ Takashi applied v1 the next day.
 **Lesson.** When one callback in a file already validates its input, check its
 neighbours: the same bug is often sitting right next to it.
 
-## inv_mpu6050: naming the temperature fields
+## inv_mpu6050: naming the temperature fields {#inv-mpu6050}
 
 *iio `testing`, applied by Jonathan Cameron on 26 November 2026. Suggested by Jonathan.*
 
@@ -411,7 +409,7 @@ and applied it a month later, once he had merged 7.4-rc4 and the fix into his tr
 below the `---` and record the base commit, so reviewers don't have to guess why it
 doesn't apply.
 
-## bh1745: 16-bit registers read into an int
+## bh1745: 16-bit registers read into an int {#bh1745}
 
 *iio `fixes-togreg`, applied by Jonathan Cameron on 28 November 2026. Reviewed by Andy
 Shevchenko and Matti Vaittinen.*
@@ -446,7 +444,7 @@ second pair of eyes; Matti added his Reviewed-by, and v4 was applied with both t
 **Lesson.** In a buffered path, describe the data as it really is (`IIO_LE`) rather than
 converting it in the kernel; user space already handles the endianness.
 
-## sx9360: an int array for the sampling frequency range
+## sx9360: an int array for the sampling frequency range {#sx9360-int-array}
 
 *iio `testing`, applied by Jonathan Cameron on 29 November 2026. Suggested and reviewed
 by Andy Shevchenko.*
@@ -469,7 +467,7 @@ sampling-frequency fix had gone through `fixes-togreg`, and applied it three wee
 **Lesson.** A clean-up that touches lines a pending fix changes has to wait for that fix
 to reach the maintainer's development branch, so expect it to sit for a while.
 
-## aw96103: four fixes for a proximity sensor
+## aw96103: four fixes for a proximity sensor {#aw96103}
 
 *iio `testing`, applied by Jonathan Cameron on 4 December 2026, marked for stable.
 Reviewed by Jonathan Cameron and Andy Shevchenko.*
@@ -505,7 +503,7 @@ cleanup next cycle.
 **Lesson.** A reviewer's suggestion is worth testing, not just adopting. Here, testing
 it turned up a bug in a core helper.
 
-## bitfield: FIELD_FIT() let values that are too big pass
+## bitfield: FIELD_FIT() let values that are too big pass {#field-fit}
 
 *Yury Norov's `bitmap-for-next`, applied on 5 December 2026. Suggested by Jonathan
 Cameron. Reviewed by Andy Shevchenko and Jonathan Cameron.*
@@ -533,7 +531,7 @@ applied it the next morning: "Added in bitmap-for-next, thanks!"
 **Lesson.** When the maintainers are already asking whether the compiler output gets
 worse, put the generated instructions in the cover letter.
 
-## sx93xx: stale raw reads, thresholds that drifted, and a gain off by one
+## sx93xx: stale raw reads, thresholds that drifted, and a gain off by one {#sx93xx-raw-reads-thresholds}
 
 *iio `togreg`, applied by Jonathan Cameron on 6 December 2026, marked for stable.
 Reviewed on the list by Andy Shevchenko.*
@@ -576,7 +574,7 @@ after that."*
 including where integer division rounds, and check the whole input range. Here I checked
 every value from 0 to 65535.
 
-## sx93xx: fractional event values
+## sx93xx: fractional event values {#sx93xx-fractional}
 
 *iio `togreg`, applied by Jonathan Cameron on 7 December 2026. Suggested by Jonathan
 Cameron. Reviewed by Joshua Crofts.*

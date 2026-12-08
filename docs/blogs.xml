@@ -205,8 +205,8 @@ Table&nbsp;1: Patches applied since the mentorship.
 </figure>
 </div>
 </section>
-<section id="vmxnet3-a-dma-mapping-of-memory-that-cant-be-mapped" class="level2">
-<h2 class="anchored" data-anchor-id="vmxnet3-a-dma-mapping-of-memory-that-cant-be-mapped">vmxnet3: a DMA mapping of memory that can’t be mapped</h2>
+<section id="vmxnet3" class="level2">
+<h2 class="anchored" data-anchor-id="vmxnet3">vmxnet3: a DMA mapping of memory that can’t be mapped</h2>
 <p><em>net-next, applied by Jakub Kicinski on 12 November 2026. Reviewed by Simon Horman.</em></p>
 <p><strong>Bug.</strong> syzbot reported <code>rejecting DMA map of vmalloc memory</code> from <code>vmxnet3</code>, the driver for VMware’s paravirtual NIC. Probe maps the whole <code>struct vmxnet3_adapter</code> with <code>dma_map_single()</code>, but the adapter lives in the <code>net_device</code> private area, which <code>kvzalloc()</code> falls back to <code>vmalloc()</code> for under memory pressure. Then the mapping fails, probe fails, and the VM has no network.</p>
 <p><strong>Fix.</strong> The mapped address is only handed to the device as optional “driver data”, which the per-queue descriptors in the same driver already leave empty, and which DPDK’s vmxnet3 driver never sets. So the patch drops the mapping and reports no driver data (3 lines added, 17 removed):</p>
@@ -226,8 +226,8 @@ font-style: inherit;">+   devRead-&gt;misc.ddLen = cpu_to_le32(0);</span></span>
 <p><strong>Review.</strong> Jakub deferred v1: <em>“this does not seem like a real fix. If nobody complained about this failure mode for 13 years chances are we break more than we fix here.”</em> He asked for <code>net-next</code> instead of <code>net</code>, no <code>Fixes:</code> tag, and no argument about the mapping never being synced, which doesn’t apply to a virtual device. v2 had the same code, went out the day after <code>net-next</code> reopened, and was applied two days later.</p>
 <p><strong>Lesson.</strong> A fuzzer report isn’t automatically a stable fix, and one weak argument in a commit message is the one the reviewer replies to.</p>
 </section>
-<section id="xilinx-ams-more-channels-than-the-buffer-has-room-for" class="level2">
-<h2 class="anchored" data-anchor-id="xilinx-ams-more-channels-than-the-buffer-has-room-for">xilinx-ams: more channels than the buffer has room for</h2>
+<section id="xilinx-ams" class="level2">
+<h2 class="anchored" data-anchor-id="xilinx-ams">xilinx-ams: more channels than the buffer has room for</h2>
 <p><em>iio <code>togreg</code>, applied by Jonathan Cameron on 14 November 2026. Reviewed by Sai Krishna Potthuri, binding acked by Krzysztof Kozlowski.</em></p>
 <p><strong>Bug.</strong> <code>ams_parse_firmware()</code> allocates room for 51 channel specs and fills them from the device tree without tracking how much room is left. The PL node always adds its 10 fixed channels, numbered 20 to 29, and then one more for each <code>channel@N</code> child. Any N from 20 to 50 was accepted, so a child numbered 20 to 29 duplicated a fixed channel and the PL node could reach 41 channels with only 31 budgeted, writing past the end of the buffer. A <code>reg</code> below 20 also made the unsigned index wrap, reading far outside <code>ams_pl_channels[]</code>.</p>
 <p><strong>Fix.</strong> Accept only the external channels 30 to 50, in both the driver and the binding, and pass the remaining capacity down so a module that doesn’t fit fails with <code>-ENOSPC</code>:</p>
@@ -275,8 +275,8 @@ font-style: inherit;">;</span></span></code></pre></div></div>
 <p><strong>Review.</strong> Sai pointed out that channels 20 to 29 are the fixed ones, so the binding itself was too permissive. v3 became a two-patch series, with the binding limited to 30-50 first.</p>
 <p><strong>Lesson.</strong> The bounds check stops the overflow, but the hardware’s owner knew why the bad input existed at all.</p>
 </section>
-<section id="sx9310-and-sx9360-gains-that-wrapped-around" class="level2">
-<h2 class="anchored" data-anchor-id="sx9310-and-sx9360-gains-that-wrapped-around">sx9310 and sx9360: gains that wrapped around</h2>
+<section id="sx9310-sx9360-gain" class="level2">
+<h2 class="anchored" data-anchor-id="sx9310-sx9360-gain">sx9310 and sx9360: gains that wrapped around</h2>
 <p><em>iio <code>togreg</code>, applied by Jonathan Cameron on 14 November 2026. Reviewed by Andy Shevchenko.</em></p>
 <p><strong>Bug.</strong> Both <code>write_gain()</code> functions put <code>ilog2(val)</code> into a small register field without checking it, and still reported success. On sx9310, a gain of 16 wrapped around to 1. On both drivers, 0 and negative values selected the highest code in the field, because <code>ilog2(0)</code> is -1.</p>
 <p><strong>Fix.</strong> Return <code>-ERANGE</code> for values that can’t be represented. For sx9310 that is whatever doesn’t fit the 2-bit field:</p>
@@ -335,8 +335,8 @@ font-style: inherit;">;</span></span></code></pre></div></div>
 <p><strong>Review.</strong> v1 rejected every unsupported value. Jonathan asked me to keep rounding values between the supported gains down, so the ABI doesn’t change, and Andy asked for <code>-ERANGE</code> instead of <code>-EINVAL</code>. On v3, Andy wrote: <em>“Now it looks better.”</em></p>
 <p><strong>Lesson.</strong> Rejecting bad input can still break userspace, so reject only what was never meaningful.</p>
 </section>
-<section id="sx9324-a-range-check-that-could-never-fire" class="level2">
-<h2 class="anchored" data-anchor-id="sx9324-a-range-check-that-could-never-fire">sx9324: a range check that could never fire</h2>
+<section id="sx9324-read-gain" class="level2">
+<h2 class="anchored" data-anchor-id="sx9324-read-gain">sx9324: a range check that could never fire</h2>
 <p><em>iio <code>togreg</code>, applied by Jonathan Cameron on 15 November 2026. Reviewed by Joshua Crofts.</em></p>
 <p><strong>Bug.</strong> <code>sx9324_read_gain()</code> is meant to return <code>-EINVAL</code> for the reserved gain codes 0 and 5 to 7, but the check sat in the <code>else</code> of <code>if (regval)</code>, where <code>regval</code> is always 0. Codes 5 to 7 were reported as gains of 16, 32 and 64, which the sensor doesn’t support and <code>write_raw()</code> rejects.</p>
 <p><strong>Fix.</strong> Check both reserved ranges before converting the code to a gain (3 lines added, 5 removed):</p>
@@ -369,8 +369,8 @@ font-style: inherit;">+   *val = 1 &lt;&lt; (regval - 1);</span></span></code></
 <p>Compile-tested only, as I don’t have SX9324 hardware.</p>
 <p><strong>Lesson.</strong> A condition in an <code>else</code> branch inherits the opposite of the <code>if</code>, so read it with that in mind.</p>
 </section>
-<section id="sx9310-off-selected-the-strongest-filter" class="level2">
-<h2 class="anchored" data-anchor-id="sx9310-off-selected-the-strongest-filter">sx9310: “off” selected the strongest filter</h2>
+<section id="sx9310-proxraw-strength" class="level2">
+<h2 class="anchored" data-anchor-id="sx9310-proxraw-strength">sx9310: “off” selected the strongest filter</h2>
 <p><em>iio <code>togreg</code>, applied by Jonathan Cameron on 15 November 2026.</em></p>
 <p><strong>Bug.</strong> The binding allows <code>semtech,proxraw-strength</code> values of 0, 2, 4 and 8, where 0 turns the filter off. The driver converts the property with <code>ilog2()</code>, which returns -1 for 0, and <code>FIELD_PREP()</code> masks that to 3 in the 2-bit field. A board asking for no filter got the same setting as <code>&lt;8&gt;</code>, the strongest one.</p>
 <p><strong>Fix.</strong> Keep 0 as register code 0:</p>
@@ -388,8 +388,8 @@ font-style: inherit;">+           /* 0 means off; 2, 4 and 8 are codes 1 to 3. *
 <p>No in-tree device tree uses <code>&lt;0&gt;</code>, so this only affects out-of-tree boards. I checked the mapping with a userspace copy of the conversion: before the patch 0 and 8 both give code 3, and after it 0 gives 0.</p>
 <p><strong>Lesson.</strong> <code>ilog2(0)</code> was behind the gain bugs above too, so once a bad pattern turns up in a driver family it’s worth searching for the rest.</p>
 </section>
-<section id="alsa-my-laptop-was-matched-as-a-legion" class="level2">
-<h2 class="anchored" data-anchor-id="alsa-my-laptop-was-matched-as-a-legion">ALSA: my laptop was matched as a Legion</h2>
+<section id="alsa-legion-quirk" class="level2">
+<h2 class="anchored" data-anchor-id="alsa-legion-quirk">ALSA: my laptop was matched as a Legion</h2>
 <p><em>sound <code>for-linus</code>, applied by Takashi Iwai on 17 November 2026.</em></p>
 <p><strong>Bug.</strong> On my Lenovo V14 G2 ITL, <code>dmesg</code> said <code>ALC257: picked fixup  for codec SSID 17aa:38b7</code>. The controller’s PCI subsystem ID (<code>17aa:380e</code>) matches nothing in the quirk table, so the driver falls back to the codec’s ID (<code>17aa:38b7</code>) and finds the entry for a Legion Slim 7 whose <em>PCI</em> ID is <code>17aa:38b7</code>. That sets up two CS35L41 amplifiers this laptop doesn’t have.</p>
 <p><strong>Fix.</strong> A codec-ID-only entry, placed right after the Legion’s:</p>
@@ -440,8 +440,8 @@ font-style: inherit;">),</span></span></code></pre></div></div>
 <p><strong>Review.</strong> <em>“Applied now. Thanks.”</em>, the same day, with no changes.</p>
 <p><strong>Lesson.</strong> My own <code>dmesg</code> is a good place to look for bugs, and having the hardware made the patch easy to test and to accept.</p>
 </section>
-<section id="ideapad-laptop-power-profiles-for-my-laptop" class="level2">
-<h2 class="anchored" data-anchor-id="ideapad-laptop-power-profiles-for-my-laptop">ideapad-laptop: power profiles for my laptop</h2>
+<section id="ideapad-dytc" class="level2">
+<h2 class="anchored" data-anchor-id="ideapad-dytc">ideapad-laptop: power profiles for my laptop</h2>
 <p><em>platform-drivers-x86 <code>review-ilpo-next</code>, applied by Ilpo Järvinen on 19 November 2026. Reviewed by Rong Zhang.</em></p>
 <p><strong>Bug.</strong> My V14 G2 ITL controls its power profiles with DYTC version 4, which <code>ideapad-laptop</code> only trusts on models listed in an allow table. Every boot logged <code>DYTC_VERSION 4 support may not work</code>, and no <code>platform_profile</code> was registered, so desktop power-profile switches did nothing.</p>
 <p><strong>Fix.</strong> Add the laptop to <code>ideapad_dytc_v4_allow_table[]</code>:</p>
@@ -486,8 +486,8 @@ font-style: inherit;">},</span></span></code></pre></div></div>
 <p><strong>Review.</strong> Rong gave a Reviewed-by and asked whether Fn+Q switches profiles under Windows, since then the Linux side could be improved too.</p>
 <p><strong>Lesson.</strong> A warning that appears on every boot is a bug report waiting to be written, and measured numbers make a one-line table entry easy to accept.</p>
 </section>
-<section id="sx93xx-an-interrupt-left-off-after-a-failed-suspend" class="level2">
-<h2 class="anchored" data-anchor-id="sx93xx-an-interrupt-left-off-after-a-failed-suspend">sx93xx: an interrupt left off after a failed suspend</h2>
+<section id="sx93xx-suspend-irq" class="level2">
+<h2 class="anchored" data-anchor-id="sx93xx-suspend-irq">sx93xx: an interrupt left off after a failed suspend</h2>
 <p><em>iio <code>testing</code>, applied by Jonathan Cameron on 22 November 2026 and marked for stable. Three patches, one per driver.</em></p>
 <p><strong>Bug.</strong> The sx9310, sx9324 and sx9360 suspend callbacks disable the interrupt first and then talk to the chip over I2C. If one of those register accesses fails, suspend returns with the interrupt still disabled, and since resume isn’t called after a failed suspend, nothing ever enables it again. Resume had the same problem: it returned on an error before reaching <code>enable_irq()</code>.</p>
 <p><strong>Fix.</strong> Split the register accesses into a <code>*_sleep()</code> helper, enable the interrupt again when it fails, and enable it as the first step of resume so that resume mirrors suspend:</p>
@@ -550,8 +550,8 @@ font-style: inherit;">);</span></span></code></pre></div></div>
 <p><strong>Review.</strong> It took five versions. v1 was three separate patches, which became a series in v2, where Joshua Crofts gave a Reviewed-by and Andy asked for a blank line after <code>guard()</code> and a local <code>regmap</code> pointer. On v3, Jonathan asked for resume to mirror suspend by enabling the interrupt before waking the device. The Sashiko review bot then pointed out that v4 left the interrupt enabled while suspend was still talking to the chip, so a threaded handler could block on the mutex and run after suspend had returned. v5 fixed that by using <code>disable_irq()</code> before taking the mutex. Jonathan applied it but is not rushing it into this cycle, since failures in suspend and resume should be very rare.</p>
 <p><strong>Lesson.</strong> An error path has to undo exactly what was done before it, and the order of the undo matters as much as the undo itself.</p>
 </section>
-<section id="sof-enum-items-past-the-end-of-the-list" class="level2">
-<h2 class="anchored" data-anchor-id="sof-enum-items-past-the-end-of-the-list">SOF: enum items past the end of the list</h2>
+<section id="sof-enum" class="level2">
+<h2 class="anchored" data-anchor-id="sof-enum">SOF: enum items past the end of the list</h2>
 <p><em>sound (Mark Brown’s <code>for-7.4</code>), applied by Mark Brown on 23 November 2026.</em></p>
 <p><strong>Bug.</strong> <code>snd_sof_enum_put()</code> passed the item indexes from user space straight to the IPC3 and IPC4 <code>enum_put()</code> ops, which stored them and sent them to the DSP. On my laptop (Tiger Lake, IPC4 <code>sof-hda-generic-2ch.tplg</code>), “Dmic0 Capture TDFB angle set enum” has 13 items but accepted 13 and <code>0xffffffff</code> and read them back. The ALSA <code>mixer-test</code> selftest reported it as a <code>write_invalid</code> failure.</p>
 <p><strong>Fix.</strong> Reject any index past the last item, as <code>snd_soc_put_enum_double()</code> already does:</p>
@@ -609,8 +609,8 @@ font-style: inherit;">;</span></span></code></pre></div></div>
 <p><strong>Review.</strong> v1 was a four-patch series. HyeongJun An pointed out that the volume and switch checks (patches 1 and 2) overlapped a series he had sent a few days earlier, and on patch 3, which reported volume changes in mixer steps, Mark wrote: “You need to compare ipc_to_mixer(), there can be duplicated steps.” While testing that change I found that its commit message was wrong: the spurious events the selftest saw came from out-of-range writes being accepted, which the range checks fix, and a fresh module load gave no case that needed the patch. So v2 was just the enum check, and Mark applied it.</p>
 <p><strong>Lesson.</strong> Test the claim in the commit message as well as the code. Here the test showed the reason I gave was wrong, and a whole patch went away.</p>
 </section>
-<section id="hda-iec958-switches-that-took-any-value" class="level2">
-<h2 class="anchored" data-anchor-id="hda-iec958-switches-that-took-any-value">HDA: IEC958 switches that took any value</h2>
+<section id="hda-iec958" class="level2">
+<h2 class="anchored" data-anchor-id="hda-iec958">HDA: IEC958 switches that took any value</h2>
 <p><em>sound <code>for-next</code>, applied by Takashi Iwai on 24 November 2026. Tested by HyeongJun An.</em></p>
 <p><strong>Bug.</strong> The put callbacks for the three HDA IEC958 switches (S/PDIF out, S/PDIF in, and the shared S/PDIF switch) treated any non-zero value as “on”. So writes of 2, -1 or <code>INT_MAX</code> to these boolean controls succeeded and read back as 1, while <code>snd_hda_mixer_amp_switch_put()</code> in the same file already rejects them.</p>
 <p><strong>Fix.</strong> Check the value the same way before taking <code>spdif_mutex</code>:</p>
@@ -669,8 +669,8 @@ font-style: inherit;">;</span></span></code></pre></div></div>
 <p><strong>Review.</strong> HyeongJun An repeated the test on a Dell Latitude 9420 and gave a Tested-by. Takashi applied v1 the next day.</p>
 <p><strong>Lesson.</strong> When one callback in a file already validates its input, check its neighbours: the same bug is often sitting right next to it.</p>
 </section>
-<section id="inv_mpu6050-naming-the-temperature-fields" class="level2">
-<h2 class="anchored" data-anchor-id="inv_mpu6050-naming-the-temperature-fields">inv_mpu6050: naming the temperature fields</h2>
+<section id="inv-mpu6050" class="level2">
+<h2 class="anchored" data-anchor-id="inv-mpu6050">inv_mpu6050: naming the temperature fields</h2>
 <p><em>iio <code>testing</code>, applied by Jonathan Cameron on 26 November 2026. Suggested by Jonathan.</em></p>
 <p><strong>Change.</strong> Every entry of <code>hw_info[]</code> set its temperature calibration positionally, as <code>{ *_TEMP_OFFSET, *_TEMP_SCALE }</code>. The order was right, but positional initializers like these are how the accel and gyro startup times in the same table ended up swapped, which was one of my earlier fixes. This patch names each field, as <code>startup_time</code> already does:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" style="background: #f1f3f5;"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb11-1">        <span class="op" style="color: #5E5E5E;
@@ -701,8 +701,8 @@ font-style: inherit;">},</span></span></code></pre></div></div>
 <p><strong>Review.</strong> Joshua Crofts reported that the patch didn’t apply. It was based on <code>fixes-togreg</code>, on top of the startup-time fix, which <code>togreg</code> and <code>testing</code> didn’t have yet, and I hadn’t said so. Andy Shevchenko’s advice was to use <code>--base</code> with <code>git format-patch</code>. Jonathan held the patch in patchwork instead of asking for a resend, and applied it a month later, once he had merged 7.4-rc4 and the fix into his tree.</p>
 <p><strong>Lesson.</strong> When a patch depends on a fix that isn’t in the target branch yet, say so below the <code>---</code> and record the base commit, so reviewers don’t have to guess why it doesn’t apply.</p>
 </section>
-<section id="bh1745-16-bit-registers-read-into-an-int" class="level2">
-<h2 class="anchored" data-anchor-id="bh1745-16-bit-registers-read-into-an-int">bh1745: 16-bit registers read into an int</h2>
+<section id="bh1745" class="level2">
+<h2 class="anchored" data-anchor-id="bh1745">bh1745: 16-bit registers read into an int</h2>
 <p><em>iio <code>fixes-togreg</code>, applied by Jonathan Cameron on 28 November 2026. Reviewed by Andy Shevchenko and Matti Vaittinen.</em></p>
 <p><strong>Bug.</strong> The colour data and threshold registers of the ROHM BH1745 are 16-bit little-endian LSB/MSB pairs, but the driver moved them with <code>regmap_bulk_read()</code> and <code>regmap_bulk_write()</code> into plain <code>int</code> or <code>u16</code> buffers. Reading 2 bytes into an uninitialised <code>int</code> left the upper 16 bits of every raw value and threshold as stack contents, the threshold write sent the wrong two bytes on big-endian, and buffered samples reached user space byte-swapped on big-endian.</p>
 <p><strong>Fix.</strong> The sysfs paths now go through an <code>__le16</code> and <code>le16_to_cpu()</code> / <code>cpu_to_le16()</code>:</p>
@@ -753,8 +753,8 @@ font-style: inherit;">);</span></span></code></pre></div></div>
 <p><strong>Review.</strong> In v3 I still converted each sample in the trigger handler. Jonathan asked for the usual IIO approach instead: “doing as little as possible in the buffered path and leaving it to userspace.” Andy also brought in Matti Vaittinen from ROHM for a second pair of eyes; Matti added his Reviewed-by, and v4 was applied with both tags.</p>
 <p><strong>Lesson.</strong> In a buffered path, describe the data as it really is (<code>IIO_LE</code>) rather than converting it in the kernel; user space already handles the endianness.</p>
 </section>
-<section id="sx9360-an-int-array-for-the-sampling-frequency-range" class="level2">
-<h2 class="anchored" data-anchor-id="sx9360-an-int-array-for-the-sampling-frequency-range">sx9360: an int array for the sampling frequency range</h2>
+<section id="sx9360-int-array" class="level2">
+<h2 class="anchored" data-anchor-id="sx9360-int-array">sx9360: an int array for the sampling frequency range</h2>
 <p><em>iio <code>testing</code>, applied by Jonathan Cameron on 29 November 2026. Suggested and reviewed by Andy Shevchenko.</em></p>
 <p><strong>Change.</strong> <code>sx9360_samp_freq_interval[]</code> was an array of <code>struct { int val; int val2; }</code> that <code>read_avail()</code> cast to <code>int *</code>, which relies on the struct having no padding and dropped <code>const</code>. It is now a plain <code>int[][2]</code>, as other IIO drivers declare their available ranges:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" style="background: #f1f3f5;"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb13-1"><span class="dt" style="color: #AD0000;
@@ -778,8 +778,8 @@ font-style: inherit;">{</span></span></code></pre></div></div>
 <p><strong>Review.</strong> Andy gave a Reviewed-by the same evening. Jonathan noted that it “will have to wait for the fix that touched this code to make it to upstream”, since my earlier sampling-frequency fix had gone through <code>fixes-togreg</code>, and applied it three weeks later.</p>
 <p><strong>Lesson.</strong> A clean-up that touches lines a pending fix changes has to wait for that fix to reach the maintainer’s development branch, so expect it to sit for a while.</p>
 </section>
-<section id="aw96103-four-fixes-for-a-proximity-sensor" class="level2">
-<h2 class="anchored" data-anchor-id="aw96103-four-fixes-for-a-proximity-sensor">aw96103: four fixes for a proximity sensor</h2>
+<section id="aw96103" class="level2">
+<h2 class="anchored" data-anchor-id="aw96103">aw96103: four fixes for a proximity sensor</h2>
 <p><em>iio <code>testing</code>, applied by Jonathan Cameron on 4 December 2026, marked for stable. Reviewed by Jonathan Cameron and Andy Shevchenko.</em></p>
 <p><strong>Bug.</strong> The Awinic AW96103/AW96105 driver had four separate problems:</p>
 <ul>
@@ -806,8 +806,8 @@ font-style: inherit;">);</span></span></code></pre></div></div>
 <p><strong>Review.</strong> On v1, Andy pointed out that <code>regmap_read()</code> takes an <code>unsigned int</code>: “I would change the type and leave (int) casting.” Jonathan asked about the range check: “Maybe just use FIELD_FIT()? I think that should cover all eventualities?” It doesn’t on 32-bit (see the next section), so v2 kept the explicit check and explained why. Jonathan applied v2 without waiting for the <code>FIELD_FIT()</code> fix, and asked me to switch to it as a cleanup next cycle.</p>
 <p><strong>Lesson.</strong> A reviewer’s suggestion is worth testing, not just adopting. Here, testing it turned up a bug in a core helper.</p>
 </section>
-<section id="bitfield-field_fit-let-values-that-are-too-big-pass" class="level2">
-<h2 class="anchored" data-anchor-id="bitfield-field_fit-let-values-that-are-too-big-pass">bitfield: FIELD_FIT() let values that are too big pass</h2>
+<section id="field-fit" class="level2">
+<h2 class="anchored" data-anchor-id="field-fit">bitfield: FIELD_FIT() let values that are too big pass</h2>
 <p><em>Yury Norov’s <code>bitmap-for-next</code>, applied on 5 December 2026. Suggested by Jonathan Cameron. Reviewed by Andy Shevchenko and Jonathan Cameron.</em></p>
 <p><strong>Bug.</strong> <code>FIELD_FIT()</code> shifted the value up into the field and then checked for bits outside the mask. Bits shifted past the top of the mask’s type were simply lost, so on 32-bit <code>FIELD_FIT(GENMASK(9, 8), BIT(24))</code> and <code>FIELD_FIT(GENMASK(9, 8), INT_MIN)</code> were true. For the aw96103 OUTDEB field, 1020 <code>int</code> values that don’t fit passed the check.</p>
 <p><strong>Fix.</strong> Shift the mask down instead, as <code>FIELD_MAX()</code> does, so nothing is lost:</p>
@@ -839,8 +839,8 @@ font-style: inherit;">)));</span> \</span></code></pre></div></div>
 <p><strong>Review.</strong> In the aw96103 thread, Jonathan asked “I wonder if their is appetite to fix that?”, and Andy answered “Sounds like a bug in FIELD_FIT() to me that calls to be fixed.” On the series itself Andy wrote “I like the series”, and both gave a Reviewed-by. Yury applied it the next morning: “Added in bitmap-for-next, thanks!”</p>
 <p><strong>Lesson.</strong> When the maintainers are already asking whether the compiler output gets worse, put the generated instructions in the cover letter.</p>
 </section>
-<section id="sx93xx-stale-raw-reads-thresholds-that-drifted-and-a-gain-off-by-one" class="level2">
-<h2 class="anchored" data-anchor-id="sx93xx-stale-raw-reads-thresholds-that-drifted-and-a-gain-off-by-one">sx93xx: stale raw reads, thresholds that drifted, and a gain off by one</h2>
+<section id="sx93xx-raw-reads-thresholds" class="level2">
+<h2 class="anchored" data-anchor-id="sx93xx-raw-reads-thresholds">sx93xx: stale raw reads, thresholds that drifted, and a gain off by one</h2>
 <p><em>iio <code>togreg</code>, applied by Jonathan Cameron on 6 December 2026, marked for stable. Reviewed on the list by Andy Shevchenko.</em></p>
 <p><strong>Bug.</strong> Six bugs in the Semtech SX9310/SX9324/SX9360 drivers:</p>
 <ul>
@@ -883,8 +883,8 @@ font-style: inherit;">);</span></span></code></pre></div></div>
 <p><strong>Review.</strong> Andy pushed hard on the threshold patches. My v1 message said an odd <code>r</code> reads back as <code>(r * r - 1) / 2</code>, and he replied: <em>“No, it’s r²/2 but in integer arithmetics.”</em> The result is the same, but <em>“the reasoning is wrong.”</em> On the hysteresis patches he wrote: <em>“you are checking variable after its use.”</em> It took four versions. Jonathan then queued them <em>“for next merge cycle + mark them for stable to get backported after that.”</em></p>
 <p><strong>Lesson.</strong> For an arithmetic fix, describe the computation exactly as the code does it, including where integer division rounds, and check the whole input range. Here I checked every value from 0 to 65535.</p>
 </section>
-<section id="sx93xx-fractional-event-values" class="level2">
-<h2 class="anchored" data-anchor-id="sx93xx-fractional-event-values">sx93xx: fractional event values</h2>
+<section id="sx93xx-fractional" class="level2">
+<h2 class="anchored" data-anchor-id="sx93xx-fractional">sx93xx: fractional event values</h2>
 <p><em>iio <code>togreg</code>, applied by Jonathan Cameron on 7 December 2026. Suggested by Jonathan Cameron. Reviewed by Joshua Crofts.</em></p>
 <p><strong>Bug.</strong> While reviewing the hysteresis fix, Jonathan noticed that nothing checked <code>val2</code>: <em>“Should probably also reject val2 != 0 to avoid odd things like -0.999999 being accepted as meaning 0.”</em> The thresholds, periods and hysteresis of all three drivers are integers, but the IIO core parses writes as integer plus micro, so <code>1.5</code> was stored as <code>1</code>.</p>
 <p><strong>Fix.</strong> One check at the top of each <code>write_event_val()</code>:</p>
