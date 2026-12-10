@@ -579,6 +579,16 @@ Table&nbsp;1: Patches applied since the mentorship.
 <td>iio (<code>togreg</code>)</td>
 <td><a href="https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261206161819.300987-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=ae138e1c58499e222ef48a78e68152e85da518bd">commit</a></td>
 </tr>
+<tr class="odd">
+<td><a href="#sx9310-sx9324-int-array">iio: proximity: sx9310: use an int array for the sampling frequency table</a></td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261209094636.7679-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=0b1328a0ab7f1e18a65f5ed720822b5bcb54c449">commit</a></td>
+</tr>
+<tr class="even">
+<td><a href="#sx9310-sx9324-int-array">iio: proximity: sx9324: use an int array for the sampling frequency table</a></td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261209094636.7679-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=c12787fa741af4c9b05e5aedfe3699cf24367636">commit</a></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -819,6 +829,15 @@ Table&nbsp;1: Patches applied since the mentorship.
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="op">-</span>ERANGE<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Review.</strong> v1 returned <code>-EINVAL</code>. Andy said <em>“ERANGE is better”</em>, so v2 used it. Jonathan applied v2 and said he wouldn’t argue it further: <em>“this passes my good enough test and I don’t really want to bikeshed the return code for ever!”</em> He also added: <em>“I just don’t want patches fixing this case to report -ERANGE across the tree!”</em></p>
 <p><strong>Lesson.</strong> When a reviewer’s suggestion for one driver isn’t what the maintainer wants everywhere, follow the maintainer for later patches. My aw96103 version of this fix returns <code>-EINVAL</code>.</p>
+</section>
+<section id="sx9310-sx9324-int-array" class="level2">
+<h2 class="anchored" data-anchor-id="sx9310-sx9324-int-array">sx9310 and sx9324: int arrays for the sampling frequency tables</h2>
+<p><em>iio <code>togreg</code>, applied by Jonathan Cameron on 10 December 2026.</em></p>
+<p><strong>Change.</strong> The same clean-up as <a href="#sx9360-int-array">the sx9360 one</a>, for the other two drivers. <code>sx9310_samp_freq_table[]</code> and <code>sx9324_samp_freq_table[]</code> were arrays of <code>struct { int val; int val2; }</code> that <code>read_avail()</code> cast to <code>int *</code>. They are now <code>int[][2]</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">const</span> <span class="dt">int</span> sx9310_samp_freq_table<span class="op">[][</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>No functional change: for both drivers the <code>.text</code> and <code>.rodata</code> of the object file are byte-identical before and after.</p>
+<p><strong>Review.</strong> Andy’s only comment was on the commit message, where “No functional change.” sat directly above the <code>Signed-off-by:</code>: <em>“It’s not a tag. Missing blank line.”</em> Otherwise, <em>“LGTM.”</em> Jonathan applied both the next morning: <em>“Helpfully seems like b4 tidies that up for us.”</em></p>
+<p><strong>Lesson.</strong> Keep a blank line between the body of a commit message and its trailers, so the last sentence isn’t read as part of the tag block.</p>
 <p><em>Cover: Tux, by Larry Ewing, created with The GIMP.</em></p>
 
 

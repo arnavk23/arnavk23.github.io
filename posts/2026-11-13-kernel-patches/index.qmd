@@ -49,6 +49,8 @@ merged from here on: a short entry for each one, and a row in the
 | [iio: proximity: sx9310: reject fractional event values](#sx93xx-fractional) | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261206161819.300987-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=8cab3afad1d27bb0e63f4673780db7cb78b1394a) |
 | [iio: proximity: sx9324: reject fractional event values](#sx93xx-fractional) | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261206161819.300987-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=f2a96b66ec45f1495536083d1fd9d1633c28e686) |
 | [iio: proximity: sx9360: reject fractional event values](#sx93xx-fractional) | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261204163201.924347-1-kapoorarnav43@gmail.com/) · [v2](https://lore.kernel.org/all/20261206161819.300987-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=ae138e1c58499e222ef48a78e68152e85da518bd) |
+| [iio: proximity: sx9310: use an int array for the sampling frequency table](#sx9310-sx9324-int-array) | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261209094636.7679-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=0b1328a0ab7f1e18a65f5ed720822b5bcb54c449) |
+| [iio: proximity: sx9324: use an int array for the sampling frequency table](#sx9310-sx9324-int-array) | iio (`togreg`) | [v1](https://lore.kernel.org/all/20261209094636.7679-1-kapoorarnav43@gmail.com/) · [commit](https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=c12787fa741af4c9b05e5aedfe3699cf24367636) |
 
 : Patches applied since the mentorship. {#tbl-results}
 
@@ -600,5 +602,29 @@ just don't want patches fixing this case to report -ERANGE across the tree!"*
 **Lesson.** When a reviewer's suggestion for one driver isn't what the maintainer wants
 everywhere, follow the maintainer for later patches. My aw96103 version of this fix
 returns `-EINVAL`.
+
+## sx9310 and sx9324: int arrays for the sampling frequency tables {#sx9310-sx9324-int-array}
+
+*iio `togreg`, applied by Jonathan Cameron on 10 December 2026.*
+
+**Change.** The same clean-up as [the sx9360 one](#sx9360-int-array), for the other two
+drivers. `sx9310_samp_freq_table[]` and `sx9324_samp_freq_table[]` were arrays of
+`struct { int val; int val2; }` that `read_avail()` cast to `int *`. They are now
+`int[][2]`:
+
+```c
+static const int sx9310_samp_freq_table[][2] = {
+```
+
+No functional change: for both drivers the `.text` and `.rodata` of the object file are
+byte-identical before and after.
+
+**Review.** Andy's only comment was on the commit message, where "No functional change."
+sat directly above the `Signed-off-by:`: *"It's not a tag. Missing blank line."*
+Otherwise, *"LGTM."* Jonathan applied both the next morning: *"Helpfully seems like b4
+tidies that up for us."*
+
+**Lesson.** Keep a blank line between the body of a commit message and its trailers, so
+the last sentence isn't read as part of the tag block.
 
 *Cover: Tux, by Larry Ewing, created with The GIMP.*
