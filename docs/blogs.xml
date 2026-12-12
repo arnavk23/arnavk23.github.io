@@ -81,28 +81,28 @@ Table&nbsp;1: Patches applied since the mentorship.
 </tr>
 <tr class="odd">
 <td>platform/x86: ideapad-laptop: Add V14 G2 ITL to ideapad_dytc_v4_allow_table[]</td>
-<td>platform-drivers-x86 (<code>review-ilpo-next</code>)</td>
-<td><a href="https://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86.git/commit/?h=review-ilpo-next&amp;id=f60911c0c21228b5c2b28630b24441c8ae68ee62">commit</a></td>
+<td>platform-drivers-x86 (<code>for-next</code>)</td>
+<td><a href="https://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86.git/commit/?h=for-next&amp;id=f60911c0c21228b5c2b28630b24441c8ae68ee62">commit</a></td>
 </tr>
 <tr class="even">
 <td>iio: proximity: sx9310: keep the IRQ balanced across suspend and resume</td>
-<td>iio (<code>testing</code>)</td>
-<td><a href="https://lore.kernel.org/all/20261026100322.16720-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261026112342.65917-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261028220444.70121-1-kapoorarnav43@gmail.com/">v3</a> · <a href="https://lore.kernel.org/all/20261101102518.22757-1-kapoorarnav43@gmail.com/">v4</a> · <a href="https://lore.kernel.org/all/20261114073601.23404-1-kapoorarnav43@gmail.com/">v5</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&amp;id=1268d9bc9ebe06cf520df75e5f4d9183d8321412">commit</a></td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261026100322.16720-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261026112342.65917-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261028220444.70121-1-kapoorarnav43@gmail.com/">v3</a> · <a href="https://lore.kernel.org/all/20261101102518.22757-1-kapoorarnav43@gmail.com/">v4</a> · <a href="https://lore.kernel.org/all/20261114073601.23404-1-kapoorarnav43@gmail.com/">v5</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=1268d9bc9ebe06cf520df75e5f4d9183d8321412">commit</a></td>
 </tr>
 <tr class="odd">
 <td>iio: proximity: sx9324: keep the IRQ balanced across suspend and resume</td>
-<td>iio (<code>testing</code>)</td>
-<td><a href="https://lore.kernel.org/all/20261026100322.16720-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261026112342.65917-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261028220444.70121-1-kapoorarnav43@gmail.com/">v3</a> · <a href="https://lore.kernel.org/all/20261101102518.22757-1-kapoorarnav43@gmail.com/">v4</a> · <a href="https://lore.kernel.org/all/20261114073601.23404-1-kapoorarnav43@gmail.com/">v5</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&amp;id=554f6cecdb29eb91509dd7e374f954d4b027f4e7">commit</a></td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261026100322.16720-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261026112342.65917-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261028220444.70121-1-kapoorarnav43@gmail.com/">v3</a> · <a href="https://lore.kernel.org/all/20261101102518.22757-1-kapoorarnav43@gmail.com/">v4</a> · <a href="https://lore.kernel.org/all/20261114073601.23404-1-kapoorarnav43@gmail.com/">v5</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=554f6cecdb29eb91509dd7e374f954d4b027f4e7">commit</a></td>
 </tr>
 <tr class="even">
 <td>iio: proximity: sx9360: keep the IRQ balanced across suspend and resume</td>
-<td>iio (<code>testing</code>)</td>
-<td><a href="https://lore.kernel.org/all/20261026100322.16720-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261026112342.65917-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261028220444.70121-1-kapoorarnav43@gmail.com/">v3</a> · <a href="https://lore.kernel.org/all/20261101102518.22757-1-kapoorarnav43@gmail.com/">v4</a> · <a href="https://lore.kernel.org/all/20261114073601.23404-1-kapoorarnav43@gmail.com/">v5</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&amp;id=f2cbef9101b9fc979a324bb1242b8b802a2484b6">commit</a></td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261026100322.16720-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261026112342.65917-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261028220444.70121-1-kapoorarnav43@gmail.com/">v3</a> · <a href="https://lore.kernel.org/all/20261101102518.22757-1-kapoorarnav43@gmail.com/">v4</a> · <a href="https://lore.kernel.org/all/20261114073601.23404-1-kapoorarnav43@gmail.com/">v5</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=f2cbef9101b9fc979a324bb1242b8b802a2484b6">commit</a></td>
 </tr>
 <tr class="odd">
 <td>ASoC: SOF: control: reject out-of-range enum values</td>
-<td>sound (broonie <code>for-7.4</code>)</td>
-<td><a href="https://lore.kernel.org/all/20261117105953.188645-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261118103129.113970-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git/commit/?h=for-7.4&amp;id=3092b9e481fedc413bf7acda9edc04b0bd8cb28a">commit</a></td>
+<td>mainline</td>
+<td><a href="https://lore.kernel.org/all/20261117105953.188645-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261118103129.113970-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=3092b9e481fedc413bf7acda9edc04b0bd8cb28a">commit</a></td>
 </tr>
 <tr class="even">
 <td>ALSA: hda: reject invalid values in the IEC958 switch put callbacks</td>
@@ -111,8 +111,8 @@ Table&nbsp;1: Patches applied since the mentorship.
 </tr>
 <tr class="odd">
 <td>iio: imu: inv_mpu6050: use named initializers for temp in hw_info[]</td>
-<td>iio (<code>testing</code>)</td>
-<td><a href="https://lore.kernel.org/all/20261018000924.758186-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&amp;id=39508411b82d4dc29dd245bb471ec9ecc1111c9d">commit</a></td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261018000924.758186-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=39508411b82d4dc29dd245bb471ec9ecc1111c9d">commit</a></td>
 </tr>
 <tr class="even">
 <td>iio: light: bh1745: fix 16-bit register accesses</td>
@@ -121,28 +121,28 @@ Table&nbsp;1: Patches applied since the mentorship.
 </tr>
 <tr class="odd">
 <td>iio: proximity: sx9360: use an int array for the sampling frequency range</td>
-<td>iio (<code>testing</code>)</td>
-<td><a href="https://lore.kernel.org/all/20261104175608.205872-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&amp;id=ca86ac56df731396d65c0591d567c1e0a414fb2d">commit</a></td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261104175608.205872-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=ca86ac56df731396d65c0591d567c1e0a414fb2d">commit</a></td>
 </tr>
 <tr class="even">
 <td>iio: proximity: aw96103: report negative proximity diff values</td>
-<td>iio (<code>testing</code>)</td>
-<td><a href="https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&amp;id=937434157f03c17dbb91a71d1f5563f2b52fc2e1">commit</a></td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=937434157f03c17dbb91a71d1f5563f2b52fc2e1">commit</a></td>
 </tr>
 <tr class="odd">
 <td>iio: proximity: aw96103: use the default configuration without firmware</td>
-<td>iio (<code>testing</code>)</td>
-<td><a href="https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&amp;id=f7f081b41b4be71ae61d1af0fcb4b714b881d8a7">commit</a></td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=f7f081b41b4be71ae61d1af0fcb4b714b881d8a7">commit</a></td>
 </tr>
 <tr class="even">
 <td>iio: proximity: aw96103: wait for the configuration load before freeing</td>
-<td>iio (<code>testing</code>)</td>
-<td><a href="https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&amp;id=4632bc3426a0abc72775f53c526eaa1de4178328">commit</a></td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=4632bc3426a0abc72775f53c526eaa1de4178328">commit</a></td>
 </tr>
 <tr class="odd">
 <td>iio: proximity: aw96103: reject out-of-range debounce and hysteresis values</td>
-<td>iio (<code>testing</code>)</td>
-<td><a href="https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&amp;id=a34e2b96bfbbcf74e0b03ac7e3fbd2099cf13e48">commit</a></td>
+<td>iio (<code>togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261126053033.603086-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261128115144.557411-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=a34e2b96bfbbcf74e0b03ac7e3fbd2099cf13e48">commit</a></td>
 </tr>
 <tr class="even">
 <td>bitfield: make FIELD_FIT() check the value, not the shifted value</td>
