@@ -209,6 +209,36 @@ Table&nbsp;1: Patches applied since the mentorship.
 <td>iio (<code>togreg</code>)</td>
 <td><a href="https://lore.kernel.org/all/20261209094636.7679-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&amp;id=c12787fa741af4c9b05e5aedfe3699cf24367636">commit</a></td>
 </tr>
+<tr class="odd">
+<td>iio: proximity: hx9023s: fix division by zero in set_samp_freq</td>
+<td>iio (<code>fixes-togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261123165255.239490-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261126213710.1047676-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261204162808.923774-1-kapoorarnav43@gmail.com/">v3</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=fixes-togreg&amp;id=68fa718567de57aab1d3b913db6eba9a00fcd552">commit</a></td>
+</tr>
+<tr class="even">
+<td>iio: proximity: hx9023s: check the sampling frequency index</td>
+<td>iio (<code>fixes-togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261123165255.239490-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261126213710.1047676-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261204162808.923774-1-kapoorarnav43@gmail.com/">v3</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=fixes-togreg&amp;id=10f3489d035c571a4d639a4c40e762dcbcd478b5">commit</a></td>
+</tr>
+<tr class="odd">
+<td>iio: proximity: hx9023s: re-enable interrupts on resume for events</td>
+<td>iio (<code>fixes-togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261123165255.239490-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261126213710.1047676-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261204162808.923774-1-kapoorarnav43@gmail.com/">v3</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=fixes-togreg&amp;id=0e398991d65b79b610737d69718c29828696caee">commit</a></td>
+</tr>
+<tr class="even">
+<td>iio: proximity: hx9023s: reject out-of-range threshold values</td>
+<td>iio (<code>fixes-togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261123165255.239490-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261126213710.1047676-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261204162808.923774-1-kapoorarnav43@gmail.com/">v3</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=fixes-togreg&amp;id=65fa555fcf89ef032af365f284bf0b746e2c3a3a">commit</a></td>
+</tr>
+<tr class="odd">
+<td>iio: proximity: hx9023s: reject out-of-range debounce values</td>
+<td>iio (<code>fixes-togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261123165255.239490-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261126213710.1047676-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261204162808.923774-1-kapoorarnav43@gmail.com/">v3</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=fixes-togreg&amp;id=d89a67e70ec05c1b09b08655a45384fbe8c312f4">commit</a></td>
+</tr>
+<tr class="even">
+<td>iio: proximity: hx9023s: use plain division in get_samp_freq</td>
+<td>iio (<code>fixes-togreg</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261123165255.239490-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261126213710.1047676-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261204162808.923774-1-kapoorarnav43@gmail.com/">v3</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=fixes-togreg&amp;id=7694b59c145980e048a04159509654987b8fa08d">commit</a></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -948,6 +978,36 @@ font-style: inherit;">{</span></span></code></pre></div></div>
 <p>No functional change: for both drivers the <code>.text</code> and <code>.rodata</code> of the object file are byte-identical before and after.</p>
 <p><strong>Review.</strong> Andy’s only comment was on the commit message, where “No functional change.” sat directly above the <code>Signed-off-by:</code>: <em>“It’s not a tag. Missing blank line.”</em> Otherwise, <em>“LGTM.”</em> Jonathan applied both the next morning: <em>“Helpfully seems like b4 tidies that up for us.”</em></p>
 <p><strong>Lesson.</strong> Keep a blank line between the body of a commit message and its trailers, so the last sentence isn’t read as part of the tag block.</p>
+</section>
+<section id="hx9023s" class="level2">
+<h2 class="anchored" data-anchor-id="hx9023s">hx9023s: a divisor that wrapped, and interrupts lost on resume</h2>
+<p><em>iio <code>fixes-togreg</code>, applied by Jonathan Cameron on 12 December 2026, marked for stable. Patch 6 reviewed by Andy Shevchenko.</em></p>
+<p><strong>Bug.</strong> The TYHX HX9023S capacitive proximity driver had five problems:</p>
+<ul>
+<li><code>hx9023s_set_samp_freq()</code> computed the period with <code>div_u64(NANO, val * MEGA + val2)</code>. <code>div_u64()</code> takes a <code>u32</code> divisor, so any frequency where <code>val * 10^6 + val2</code> is a multiple of 2^32 (67108864 Hz, for example) divided by zero. The earlier fix only caught a frequency of exactly 0.</li>
+<li>Reading <code>sampling_frequency</code> used the PRF_CFG register as an index into the 32-entry period table without checking it, and the configuration file the driver loads can put any 8-bit value there.</li>
+<li>On resume, the chip interrupts were re-enabled only when the trigger was on, so threshold events stopped after the first suspend.</li>
+<li>Out-of-range threshold and debounce values were masked into their 10-bit and 4-bit fields, so -32 became the largest threshold and a debounce of 16 became 0.</li>
+</ul>
+<p><strong>Fix.</strong> Reject 1 kHz and above (no table period is that short, and it keeps the divisor in 32 bits), then do the division in micro-hertz with named constants:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" style="background: #f1f3f5;"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb19-1">    period_ms <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> MSEC_PER_SEC <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> MICRO <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">(</span>val <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> MICRO <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> val2<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">);</span></span></code></pre></div></div>
+<p>Check the table index on read, re-enable the interrupts when any event is enabled (<code>data-&gt;trigger_enabled || data-&gt;chan_event</code>), and range-check the two event fields. Patch 6 is a cleanup: <code>get_samp_freq()</code> didn’t need a 64-bit division either.</p>
+<p><strong>Review.</strong> Andy asked for the division in v3 to use named constants and to say in a comment what unit <code>val2</code> is in. He also asked for the locals of the threshold patch in reverse Christmas-tree order. I don’t have the hardware, so Jonathan first let the series sit on the list for the author, Yasin Lee, to test. A week later he queued it anyway, <em>“mostly because we have more fixes from Lee for the same driver than anything else”</em>. Those two firmware-loading fixes now sit on top of mine in <code>fixes-togreg</code>.</p>
+<p><strong>Lesson.</strong> Read what a helper’s parameter types are. <code>div_u64()</code> reads like a full 64-bit division, but its divisor is 32 bits, so a check for zero isn’t enough.</p>
 <p><em>Cover: Tux, by Larry Ewing, created with The GIMP.</em></p>
 
 
