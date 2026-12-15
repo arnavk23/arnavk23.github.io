@@ -514,6 +514,16 @@ Table&nbsp;1: Patches applied since the mentorship.
 <td>iio (<code>fixes-togreg</code>)</td>
 <td><a href="https://lore.kernel.org/all/20261123165255.239490-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://lore.kernel.org/all/20261126213710.1047676-1-kapoorarnav43@gmail.com/">v2</a> · <a href="https://lore.kernel.org/all/20261204162808.923774-1-kapoorarnav43@gmail.com/">v3</a></td>
 </tr>
+<tr class="even">
+<td><a href="#aw96103-fractional">iio: proximity: aw96103: reject fractional event values</a></td>
+<td>iio (<code>testing</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261207224205.390948-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&amp;id=502e2b3b842b0b071a80508ae47a6d7318e2b08b">commit</a></td>
+</tr>
+<tr class="odd">
+<td><a href="#d3323aa">iio: proximity: d3323aa: reject negative threshold values</a></td>
+<td>iio (<code>testing</code>)</td>
+<td><a href="https://lore.kernel.org/all/20261212214426.20708-1-kapoorarnav43@gmail.com/">v1</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=testing&amp;id=0a3c6d7f7118689eda01f6efa7c927690d8c1ff1">commit</a></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -836,6 +846,26 @@ Table&nbsp;1: Patches applied since the mentorship.
 <p>Check the table index on read, re-enable the interrupts when any event is enabled (<code>data-&gt;trigger_enabled || data-&gt;chan_event</code>), and range-check the two event fields. Patch 6 is a cleanup: <code>get_samp_freq()</code> didn’t need a 64-bit division either.</p>
 <p><strong>Review.</strong> Andy asked for the division in v3 to use named constants and to say in a comment what unit <code>val2</code> is in. He also asked for the locals of the threshold patch in reverse Christmas-tree order. I don’t have the hardware, so Jonathan first let the series sit on the list for the author, Yasin Lee, to test. A week later he queued it anyway, <em>“mostly because we have more fixes from Lee for the same driver than anything else”</em>. Those two firmware-loading fixes now sit on top of mine in <code>fixes-togreg</code>.</p>
 <p><strong>Lesson.</strong> Read what a helper’s parameter types are. <code>div_u64()</code> reads like a full 64-bit division, but its divisor is 32 bits, so a check for zero isn’t enough.</p>
+</section>
+<section id="aw96103-fractional" class="level2">
+<h2 class="anchored" data-anchor-id="aw96103-fractional">aw96103: fractional event values</h2>
+<p><em>iio <code>testing</code>, applied by Jonathan Cameron on 15 December 2026, for the 7.6 cycle.</em></p>
+<p><strong>Bug.</strong> The <a href="#sx93xx-fractional">same problem as in the sx93xx drivers</a>: <code>aw96103_write_event_val()</code> ignored <code>val2</code>, so a threshold of <code>1.5</code> was stored as <code>1</code> and <code>-0.999999</code> was taken as <code>0</code>.</p>
+<p><strong>Fix.</strong> The same check, this time returning <code>-EINVAL</code>, as Jonathan wanted for the rest of the tree:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>    <span class="co">/* All event values are integers */</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>val2 <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="op">-</span>EINVAL<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Review.</strong> Jonathan dropped the <code>Fixes:</code> tag: <em>“I think it is a bit marginal if this is a fix or a useability improvement. So I’ve queued it for the testing branch of iio.git and dropped the fixes tag.”</em></p>
+</section>
+<section id="d3323aa" class="level2">
+<h2 class="anchored" data-anchor-id="d3323aa">d3323aa: a negative threshold that wrapped to 255</h2>
+<p><em>iio <code>testing</code>, applied by Jonathan Cameron on 12 December 2026, for the 7.6 cycle. Reviewed by Waqar Hameed.</em></p>
+<p><strong>Bug.</strong> <code>d3323aa_set_threshold()</code> in the Nicera D3-323-AA PIR sensor driver only checked the upper bound. A negative value passed and was converted to the <code>u8</code> <code>detect_thresh</code> parameter of <code>d3323aa_setup()</code>, so writing <code>-1</code> set the threshold to 255 and <code>-200</code> set it to 56.</p>
+<p><strong>Fix.</strong> Check the lower bound too:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>val <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> val <span class="op">&gt;</span> <span class="op">((</span><span class="dv">1</span> <span class="op">&lt;&lt;</span> D3323AA_THRESH_REG_NR_BITS<span class="op">)</span> <span class="op">-</span> <span class="dv">1</span><span class="op">))</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="op">-</span>EINVAL<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Review.</strong> Jonathan: <em>“I mostly think of these as improving on user friendliness rather than really fixing anything.”</em> So it went the slow route, to <code>testing</code> for the 7.6 cycle rather than to the fixes branch. Waqar Hameed, the driver’s author, agreed and sent a <code>Reviewed-by</code> two days later, after it had already been applied.</p>
+<p><strong>Lesson.</strong> Rejecting bad input from root through sysfs is a usability change to maintainers, not a fix. Leave <code>Fixes:</code> and stable off such patches unless the bad value breaks something beyond the value itself.</p>
 <p><em>Cover: Tux, by Larry Ewing, created with The GIMP.</em></p>
 
 
